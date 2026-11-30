@@ -1,0 +1,3 @@
+T07: Daily digest becomes a weekly digest
+
+The daily digest email is replaced by a weekly digest, sent every Monday at 9:00 AM. The notification settings now describe it as a weekly digest, so users know what they are signing up for.

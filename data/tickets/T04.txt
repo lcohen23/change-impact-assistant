@@ -1,0 +1,11 @@
+T04: Stronger password requirements
+
+Passwords must now meet a stricter standard. A password is accepted only if it has:
+- at least 12 characters
+- at least 1 number
+- at least 1 special character
+- at least 2 capital letters
+
+The password is checked against these rules before it is accepted, and a password that does not meet them is rejected. The rules apply everywhere a password is set: creating a new account (new team sign-up or joining from an invite), changing a password, and resetting a password.
+
+Users whose current password does not meet the new standard must reset it the next time they log in.

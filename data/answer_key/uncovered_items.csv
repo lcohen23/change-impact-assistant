@@ -1,0 +1,46 @@
+ticket,item_id,sentence,in_ticket_text
+T01,T01-U1,All users must now use two-factor authentication (2FA) to log in.,yes
+T01,T01-U2,"Users choose one of two methods: a code sent by SMS, or a code from an authenticator app.",yes
+T01,T01-U3,"After entering their password, users enter a 2FA code.",yes
+T01,T01-U4,The code is not asked for again until the session ends.,yes
+T01,T01-U5,Existing users who have not set up 2FA are prompted to set it up when they log in.,yes
+T01,T01-U6,They have 14 days to do so.,yes
+T01,T01-U7,"After 14 days, they cannot use TaskTrail until 2FA is set up.",yes
+T01,T01-U8,New accounts set up 2FA while the account is being created.,yes
+T01,T01-U9,A setup window walks the user through choosing SMS or an authenticator app.,yes
+T01,T01-U10,This applies to people creating a new team on the sign-up page and to people joining a team from an email invite.,yes
+T01,T01-U11,"The ""Remember me"" checkbox on the login page has been removed.",yes
+T02,T02-U1,Notification preferences move out of Account settings to their own Notifications page.,no
+T02,T02-U2,The Notifications page has an on/off switch for each notification type.,no
+T03,T03-U1,Users can now download a team progress report from the Reports page.,yes
+T03,T03-U2,"A new ""Download report"" button appears at the bottom of each team progress report.",yes
+T03,T03-U3,Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer.,yes
+T04,T04-U1,at least 12 characters,yes
+T04,T04-U2,at least 1 number,yes
+T04,T04-U3,at least 1 special character,yes
+T04,T04-U4,at least 2 capital letters,yes
+T04,T04-U5,"The password is checked against these rules before it is accepted, and a password that does not meet them is rejected.",yes
+T04,T04-U6,"The rules apply everywhere a password is set: creating a new account (new team sign-up or joining from an invite), changing a password, and resetting a password.",yes
+T04,T04-U7,Users whose current password does not meet the new standard must reset it the next time they log in.,yes
+T05,T05-U1,Tasks can no longer be created without a due date.,yes
+T05,T05-U2,"The due date field is now required when creating a task, and the Create task button stays disabled until a date is entered.",yes
+T05,T05-U3,"Tasks that pass their due date without being completed now show an ""Overdue"" label on the task card.",yes
+T05,T05-U4,"""Overdue"" is also a new option in the search filters, so users can list only overdue tasks.",yes
+T05,T05-U5,Existing tasks with no due date are left as they are.,yes
+T05,T05-U6,They do not need a date and are never marked overdue.,yes
+T05,T05-U7,No new board column is added.,yes
+T06,T06-U1,"Projects can no longer be deleted by anyone, including admins.",yes
+T06,T06-U2,The Delete button has been removed from Project settings.,yes
+T06,T06-U3,Archiving is now the only way to take a project off the active list.,yes
+T07,T07-U1,"The daily digest email is replaced by a weekly digest, sent every Monday at 9:00 AM.",yes
+T07,T07-U2,"The notification settings now describe it as a weekly digest, so users know what they are signing up for.",yes
+T08,T08-U1,"Admins can now give people a new Viewer role, a team role alongside Admin and Member.",yes
+T08,T08-U2,Viewers can open projects and tasks but cannot edit them or post comments.,yes
+T08,T08-U3,Admins choose the role when inviting someone to the team or when changing a person's role in Team settings.,yes
+T08,T08-U4,"The role can be changed at any time, for example upgrading a Viewer to a Member.",yes
+T09,T09-U1,"When an admin cancels the team's subscription, a window now asks why before the cancellation goes through.",yes
+T09,T09-U2,Answering is optional.,yes
+T09,T09-U3,"A drop-down lists these reasons: Missing features, No longer need the tool, Buggy, Too slow, and Other.",yes
+T09,T09-U4,Choosing Other shows a text box where the user can type their own reason.,yes
+T10,T10-U1,Search now looks inside task comments as well as tasks.,yes
+T10,T10-U2,"A new drop-down next to the search bar lets users choose what to search: Tasks, Comments, or Both.",yes

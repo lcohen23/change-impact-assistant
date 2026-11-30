@@ -1,0 +1,3 @@
+T06: Remove project deletion
+
+Projects can no longer be deleted by anyone, including admins. The Delete button has been removed from Project settings. Archiving is now the only way to take a project off the active list.

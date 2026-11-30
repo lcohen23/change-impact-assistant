@@ -1,0 +1,5 @@
+T08: New Viewer role
+
+Admins can now give people a new Viewer role, a team role alongside Admin and Member. Viewers can open projects and tasks but cannot edit them or post comments.
+
+Admins choose the role when inviting someone to the team or when changing a person's role in Team settings. The role can be changed at any time, for example upgrading a Viewer to a Member. This is meant for people who only need to follow along, such as someone being shown a project.

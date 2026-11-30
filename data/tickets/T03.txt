@@ -1,0 +1,3 @@
+T03: Download team progress reports
+
+Users can now download a team progress report from the Reports page. A new "Download report" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer.

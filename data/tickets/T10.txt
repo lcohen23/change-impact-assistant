@@ -1,0 +1,3 @@
+T10: Search task comments
+
+Search now looks inside task comments as well as tasks. A new drop-down next to the search bar lets users choose what to search: Tasks, Comments, or Both.

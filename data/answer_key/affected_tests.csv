@@ -1,0 +1,15 @@
+ticket,test_id,group,action
+T01,TC-01,possibly,update
+T01,TC-04,likely,retire
+T02,TC-14,likely,update
+T02,TC-39,possibly,update
+T04,TC-11,possibly,update
+T04,TC-41,possibly,update
+T05,TC-26,likely,retire
+T06,TC-20,likely,retire
+T06,TC-44,likely,retire
+T07,TC-39,likely,retire
+T08,TC-22,possibly,update
+T09,TC-48,possibly,update
+T10,TC-31,possibly,update
+T10,TC-34,possibly,update

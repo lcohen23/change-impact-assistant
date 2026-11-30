@@ -1,0 +1,8 @@
+T01: Require two-factor authentication at login
+
+All users must now use two-factor authentication (2FA) to log in. Users choose one of two methods: a code sent by SMS, or a code from an authenticator app.
+
+- After entering their password, users enter a 2FA code. Once the code is accepted, they stay logged in for the rest of their session as before. The code is not asked for again until the session ends.
+- Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up.
+- New accounts set up 2FA while the account is being created. A setup window walks the user through choosing SMS or an authenticator app. This applies to people creating a new team on the sign-up page and to people joining a team from an email invite.
+- The "Remember me" checkbox on the login page has been removed.

@@ -1,0 +1,7 @@
+T05: Required due dates and Overdue label
+
+Tasks can no longer be created without a due date. The due date field is now required when creating a task, and the Create task button stays disabled until a date is entered.
+
+Tasks that pass their due date without being completed now show an "Overdue" label on the task card. "Overdue" is also a new option in the search filters, so users can list only overdue tasks.
+
+Existing tasks with no due date are left as they are. They do not need a date and are never marked overdue. No new board column is added.

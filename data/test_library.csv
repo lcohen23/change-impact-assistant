@@ -1,0 +1,201 @@
+id,title,steps,automation_file
+TC-01,Log in with valid credentials,"1. Open the TaskTrail login page.
+2. Enter the email ""member@example.com"" and the password ""Passw0rd!"".
+3. Click ""Log in"".
+4. Verify the Projects dashboard is displayed.",tests/e2e/login/test_login.py
+TC-02,Log in with an incorrect password,"1. Open the TaskTrail login page.
+2. Enter a valid email and an incorrect password.
+3. Click ""Log in"".
+4. Verify the message ""Email or password is incorrect"" is displayed.
+5. Verify the user stays on the login page.",tests/e2e/login/test_login.py
+TC-03,Account locks after five failed login attempts,"1. Open the TaskTrail login page.
+2. Enter a valid email and an incorrect password five times in a row.
+3. Verify the message ""Your account is locked for 15 minutes"" is displayed.
+4. Enter the correct password.
+5. Verify the user still cannot log in until 15 minutes have passed.",tests/e2e/login/test_lockout.py
+TC-04,Remember me keeps the user logged in,"1. Open the TaskTrail login page.
+2. Enter valid credentials and check the ""Remember me"" checkbox.
+3. Click ""Log in"".
+4. Close the browser and open TaskTrail again.
+5. Verify the user is still logged in.",tests/e2e/login/test_remember_me.py
+TC-05,Log out,"1. Log in as a member user.
+2. Click the profile menu and select ""Log out"".
+3. Verify the login page is displayed.
+4. Press the browser back button.
+5. Verify the Projects dashboard is not shown and the login page remains.",tests/e2e/login/test_login.py
+TC-06,Request a password reset email,"1. Open the TaskTrail login page and click ""Forgot password?"".
+2. Enter the email ""member@example.com"" and click ""Send reset link"".
+3. Verify the message ""If an account exists, we sent a reset link"" is displayed.
+4. Open the test mailbox and verify a password reset email arrived.",tests/e2e/login/test_password_reset.py
+TC-07,Password reset link expires after one hour,"1. Request a password reset email for ""member@example.com"".
+2. Wait one hour without opening the link.
+3. Open the reset link from the email.
+4. Verify the message ""This link has expired"" is displayed.",
+TC-08,Session times out after 30 minutes of inactivity,"1. Log in as a member user.
+2. Leave the browser idle for 30 minutes.
+3. Click any link in TaskTrail.
+4. Verify the user is sent to the login page with the message ""Your session has expired"".",
+TC-09,Change display name,"1. Log in as a member user.
+2. Open Account settings.
+3. Change the display name to ""Jordan Test"" and click ""Save"".
+4. Verify the message ""Settings saved"" is displayed.
+5. Verify the new name appears in the profile menu.",tests/e2e/settings/test_profile.py
+TC-10,Change email address with verification,"1. Log in as a member user.
+2. Open Account settings and enter a new email address.
+3. Click ""Save"".
+4. Verify a verification email is sent to the new address.
+5. Open the verification link and verify the new email is shown in Account settings.",tests/e2e/settings/test_email_change.py
+TC-11,Change password from Account settings,"1. Log in as a member user.
+2. Open Account settings and select the Security tab.
+3. Enter the current password and a new password of at least 8 characters.
+4. Click ""Update password"".
+5. Log out and log in with the new password.
+6. Verify the login succeeds.",tests/e2e/settings/test_password_change.py
+TC-12,Upload a profile photo,"1. Log in as a member user.
+2. Open Account settings and click ""Upload photo"".
+3. Select a PNG image under 2 MB.
+4. Verify the photo appears in the profile menu.
+5. Upload a file larger than 2 MB and verify the message ""File must be 2 MB or smaller"" is displayed.",tests/e2e/settings/test_profile.py
+TC-13,Notification preferences save correctly,"1. Log in as a member user.
+2. Open Account settings and select the Notifications tab.
+3. Turn off ""Email me when I am assigned a task"".
+4. Turn on ""Send me a daily digest"".
+5. Click ""Save"" and reload the page.
+6. Verify both choices are kept.",tests/e2e/settings/test_notification_prefs.py
+TC-14,Settings page general check,"1. Log in as a member user.
+2. Go to the settings page.
+3. Check that everything on the page looks right.
+4. Make some changes and confirm they work as expected.",
+TC-15,Delete account,"1. Log in as a member user who owns no projects.
+2. Open Account settings and click ""Delete account"".
+3. Type ""DELETE"" in the confirmation box and click ""Confirm"".
+4. Verify the user is logged out and sees the message ""Your account has been deleted"".
+5. Try to log in with the same credentials and verify the login fails.",tests/e2e/settings/test_delete_account.py
+TC-16,Create a project,"1. Log in as a member user.
+2. On the Projects dashboard, click ""New project"".
+3. Enter the name ""Website Refresh"" and click ""Create"".
+4. Verify the project appears at the top of the project list.",tests/e2e/projects/test_project_crud.py
+TC-17,Rename a project,"1. Log in as the owner of a project.
+2. Open the project and click ""Project settings"".
+3. Change the name and click ""Save"".
+4. Verify the new name is shown on the Projects dashboard.",tests/e2e/projects/test_project_crud.py
+TC-18,Archive a project,"1. Log in as the owner of a project.
+2. Open the project settings and click ""Archive project"".
+3. Confirm the dialog.
+4. Verify the project no longer appears in the active project list.
+5. Verify the project appears under the ""Archived"" filter.",tests/e2e/projects/test_archive.py
+TC-19,Restore an archived project,"1. Log in as the owner of an archived project.
+2. On the Projects dashboard, select the ""Archived"" filter.
+3. Click ""Restore"" next to the project.
+4. Verify the project appears in the active project list with its tasks unchanged.",tests/e2e/projects/test_archive.py
+TC-20,Delete a project,"1. Log in as the owner of a project.
+2. Open the project settings and click ""Delete project"".
+3. Type the project name to confirm and click ""Delete"".
+4. Verify the project and its tasks no longer appear anywhere in TaskTrail.",tests/e2e/projects/test_project_crud.py
+TC-21,Project list displays properly,"1. Log in.
+2. Look at the project list.
+3. Verify it is sorted and displays properly.",
+TC-22,Share a project with a team member,"1. Log in as the owner of a project.
+2. Open the project and click ""Share"".
+3. Enter the email of an existing team member and click ""Add"".
+4. Verify the member appears in the project member list.
+5. Log in as that member and verify the project appears on their dashboard.",tests/e2e/projects/test_project_sharing.py
+TC-23,Create a task,"1. Log in as a member user and open a project.
+2. Click ""Add task"".
+3. Enter the title ""Draft homepage copy"" and click ""Save"".
+4. Verify the task appears in the To Do column.",tests/e2e/tasks/test_task_crud.py
+TC-24,Edit a task title and description,"1. Log in as a member user and open a project with an existing task.
+2. Open the task and change the title and description.
+3. Click ""Save"".
+4. Verify the updated title appears on the task card.",tests/e2e/tasks/test_task_crud.py
+TC-25,Assign a task to a team member,"1. Log in as a member user and open a task.
+2. Select a team member in the ""Assignee"" field.
+3. Verify the assignee's photo appears on the task card.",tests/e2e/tasks/test_assignment.py
+TC-26,Set a due date on a task,"1. Log in as a member user and open a task.
+2. Pick a date in the ""Due date"" field.
+3. Verify the due date appears on the task card.
+4. Clear the due date and verify the task card shows no date.",tests/e2e/tasks/test_due_dates.py
+TC-27,Mark a task complete,"1. Log in as a member user and open a task in the In Progress column.
+2. Click ""Mark complete"".
+3. Verify the task moves to the Done column.
+4. Verify the task shows the completion date.",tests/e2e/tasks/test_task_status.py
+TC-28,Delete a task,"1. Log in as a member user and open a task.
+2. Click ""Delete task"" and confirm.
+3. Verify the task no longer appears in the project.",tests/e2e/tasks/test_task_crud.py
+TC-29,Add subtasks to a task,"1. Log in as a member user and open a task.
+2. Click ""Add subtask"" and enter three subtasks.
+3. Check off one subtask.
+4. Verify the task card shows ""1 of 3"".",tests/e2e/tasks/test_subtasks.py
+TC-30,Comment on a task,"1. Log in as a member user and open a task.
+2. Type a comment and click ""Post"".
+3. Verify the comment appears under the task with the user's name and time.
+4. Edit the comment and verify the label ""edited"" appears.",tests/e2e/tasks/test_comments.py
+TC-31,Search tasks by keyword,"1. Log in as a member user.
+2. Type ""homepage"" in the search bar and press Enter.
+3. Verify every result contains ""homepage"" in the task title or description.",tests/e2e/search/test_search.py
+TC-32,Filter tasks by assignee,"1. Log in as a member user and open a project.
+2. Open the filter menu and select an assignee.
+3. Verify only tasks assigned to that person are shown.",tests/e2e/search/test_filters.py
+TC-33,Filter tasks by status,"1. Log in as a member user and open a project.
+2. Open the filter menu and select ""Done"".
+3. Verify only completed tasks are shown.",tests/e2e/search/test_filters.py
+TC-34,Search with no results,"1. Log in as a member user.
+2. Search for ""zzzz-no-match"".
+3. Verify the message ""No tasks match your search"" is displayed.",tests/e2e/search/test_search.py
+TC-35,Save a filter,"1. Log in as a member user and open a project.
+2. Select the filters ""Assignee: me"" and ""Status: In Progress"".
+3. Click ""Save filter"" and name it ""My active work"".
+4. Reload the page and verify ""My active work"" appears in the saved filters list.",
+TC-36,Email when assigned a task,"1. Log in as user A and assign a task to user B.
+2. Open user B's test mailbox.
+3. Verify an email with the subject ""You were assigned a task"" arrived within 5 minutes.",tests/e2e/notifications/test_email_notifications.py
+TC-37,In-app notification bell,"1. Log in as user A and comment on a task assigned to user B.
+2. Log in as user B.
+3. Verify the bell icon shows a red badge with the number 1.
+4. Click the bell and verify the comment notification is listed.",tests/e2e/notifications/test_bell.py
+TC-38,Mark all notifications as read,"1. Log in as a user with three unread notifications.
+2. Click the bell and click ""Mark all as read"".
+3. Verify the red badge disappears.",tests/e2e/notifications/test_bell.py
+TC-39,Daily digest email,"1. Log in as a member user and turn on ""Send me a daily digest"" in Account settings.
+2. Wait until 8:00 AM in the user's time zone the next day.
+3. Open the test mailbox and verify a digest email lists the tasks due that day.",
+TC-40,Notification when mentioned in a comment,"1. Log in as user A and open a task.
+2. Post a comment that includes ""@userB"".
+3. Log in as user B and verify a notification says ""User A mentioned you"".",
+TC-41,Invite a new user to the team,"1. Log in as an admin user.
+2. Open Team settings and click ""Invite"".
+3. Enter the email ""newuser@example.com"" and select the role ""Member"".
+4. Open the invitation email, click ""Join team"", and set a password.
+5. Verify the new user lands on the Projects dashboard.",tests/e2e/team/test_invites.py
+TC-42,Change a user's role,"1. Log in as an admin user and open Team settings.
+2. Change a member's role from ""Member"" to ""Admin"".
+3. Log in as that user and verify the Team settings page is now available.",tests/e2e/team/test_roles.py
+TC-43,Remove a user from the team,"1. Log in as an admin user and open Team settings.
+2. Click ""Remove"" next to a member and confirm.
+3. Verify the member is no longer in the team list.
+4. Try to log in as the removed member and verify the message ""You no longer have access to this team"" is displayed.",tests/e2e/team/test_roles.py
+TC-44,Members cannot delete projects they do not own,"1. Log in as a member user who is not the owner of a shared project.
+2. Open the project settings.
+3. Verify the ""Delete project"" button is not shown.",tests/e2e/team/test_permissions.py
+TC-45,Pending invitation expires after 7 days,"1. Log in as an admin user and invite ""late@example.com"".
+2. Wait 7 days without accepting the invitation.
+3. Open the invitation link.
+4. Verify the message ""This invitation has expired"" is displayed.",
+TC-46,Upgrade from the Free plan to the Pro plan,"1. Log in as an admin user on the Free plan.
+2. Open Billing and click ""Upgrade to Pro"".
+3. Enter the details from the test payment profile and click ""Pay"".
+4. Verify the plan shows ""Pro"" and the message ""Your plan has been upgraded"" is displayed.",tests/e2e/billing/test_plans.py
+TC-47,View invoice history,"1. Log in as an admin user on the Pro plan.
+2. Open Billing and select the Invoices tab.
+3. Verify each past invoice shows the date, amount, and status ""Paid"".",tests/e2e/billing/test_invoices.py
+TC-48,Cancel a subscription,"1. Log in as an admin user on the Pro plan.
+2. Open Billing and click ""Cancel subscription"".
+3. Click ""Confirm cancellation"".
+4. Verify the message ""Your plan will end on"" followed by the end date is displayed.",tests/e2e/billing/test_plans.py
+TC-49,Failed payment banner,"1. Set the test payment profile to decline the next charge.
+2. Wait for the monthly renewal to run.
+3. Log in as an admin user.
+4. Verify a red banner says ""We could not process your payment"".",
+TC-50,Billing page check,"1. Log in as an admin.
+2. Open the billing page.
+3. Verify the information shown is correct.",

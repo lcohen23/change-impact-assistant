@@ -1,0 +1,3 @@
+T09: Ask for a reason when cancelling a subscription
+
+When an admin cancels the team's subscription, a window now asks why before the cancellation goes through. Answering is optional. A drop-down lists these reasons: Missing features, No longer need the tool, Buggy, Too slow, and Other. Choosing Other shows a text box where the user can type their own reason.

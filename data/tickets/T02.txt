@@ -1,0 +1,3 @@
+T02: Settings page cleanup
+
+Minor cleanup on the settings page. Adjusted margins and padding, made the more important settings easier to see, removed old unused CSS, and moved a few options around.
