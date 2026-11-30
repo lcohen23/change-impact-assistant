@@ -1,0 +1,7 @@
+id,title,steps,automation_file
+TC-01,Log in with valid credentials,"1. Open the TaskTrail login page.
+2. Click ""Log in"".",tests/e2e/test_login.py
+TC-02,Log out,"1. Log in as a member user.
+2. Click ""Log out"".",
+TC-02,Log out from the profile menu,"1. Log in as a member user.
+2. Open the profile menu and click ""Log out"".",

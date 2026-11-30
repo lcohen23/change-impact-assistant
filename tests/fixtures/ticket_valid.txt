@@ -1,0 +1,4 @@
+TX1: Lock accounts after three failed login attempts
+
+After three failed login attempts in a row, the account is locked for 30 minutes.
+The message on the login page changes to "Your account is locked for 30 minutes".

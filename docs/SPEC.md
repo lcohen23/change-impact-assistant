@@ -11,16 +11,21 @@ impact-check --ticket <file.txt> --library <file.csv> --out <file.csv>
 - Credential: environment variable `IMPACT_API_KEY` only. Never print it, log it, or write it to any file (NFR-02).
 - Exit codes: `0` export written; `1` input or credential error; `2` AI service or schema failure; `3` reviewer quit before export.
 - Missing or invalid arguments: print usage, exit 1, write no log (no export folder is known yet).
+- `--out` is also invalid if its folder does not exist or it names a folder: print usage, exit 1, write no log. No folder is created.
+- `--out` is also invalid if it, or its run log (Section 9), resolves to the ticket or library file: print usage, exit 1, write no log (NFR-08).
 
 ## 2. Inputs (FR-02)
 
 - Ticket: UTF-8 plain text file.
 - Library: UTF-8 CSV with header columns `id, title, steps, automation_file`. Extra columns are ignored. A `steps` cell holds numbered steps separated by newlines. `automation_file` may be blank (manual test).
+- A UTF-8 byte order mark at the start of the ticket or library is ignored.
 - Stop with a message naming the problem, exit 1, and log `input_error` if:
   1. the ticket is empty or whitespace only;
   2. a required column is missing (name the column);
   3. the library has no test rows;
-  4. a test ID repeats (name the ID).
+  4. a test ID repeats (name the ID);
+  5. a test ID is empty (message `row N has an empty id`, where the header is row 1).
+- A ticket or library file that is missing, cannot be read, or is not UTF-8, or a library that cannot be parsed as CSV, is also an input error: message naming the file, exit 1, log `input_error`.
 - More than 50 tests: continue with a warning that the 60-second target (NFR-06) only covers up to 50.
 - Input files are never modified (NFR-08).
 
@@ -103,6 +108,7 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 - `duplicate` is a small addition to the I4 list, for the Section 7.5 rule "logs the duplicate".
 - Never log ticket text, test steps, quotes, reasons, or credentials.
 - `run_ended` is written on every exit path once the log exists.
+- If the log cannot be opened or written: print a message naming the log path, exit 1, no traceback. The first line is written before any analysis, so the run stops before the AI is called. No `run_ended` is attempted on a log that has failed.
 
 ## 10. Build stages (Section 8.1)
 
@@ -115,3 +121,15 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 | 4 | C5 | Transcript: accept, reject, change action, add from the removed list, quit; reason word counts |
 | 5 | C6 | Export gate test; export fields match the library; input file checksums unchanged after a run |
 | 6 | End-to-end validation | Accuracy table, timing table, repeated-run comparison, scenarios S1 to S4 (scoring rules: `data/answer_key/SCORING.md`) |
+
+## 11. Changes during implementation
+
+Agreed at the Stage 1 review (2026-11-29).
+
+- **Section 1, `--out` folder must exist:** the log goes in the export folder from the first event, so a bad folder is caught before the run starts, and the tool never creates folders.
+- **Section 1, `--out` on an input file:** writing the export or the log over the ticket or library would modify an input, which NFR-08 forbids.
+- **Section 2, byte order mark ignored:** Excel's "CSV UTF-8" export starts with one, and without this the first column would not match `id`, so a valid library would be rejected.
+- **Section 2, rule 5 (empty id):** a test with no ID cannot be named by the AI, matched by the evidence check, or added by the reviewer.
+- **Section 2, missing, unreadable or non-UTF-8 files:** the four rules did not cover a file that cannot be read; this gives a named message and an `input_error` line instead of a crash.
+- **Section 2, library not valid CSV:** a file the CSV reader cannot parse gets the same named message and `input_error` line instead of a crash.
+- **Section 9, log cannot be written:** the spec did not say what happens then; stopping before analysis means no run goes unrecorded, and the user sees the path instead of a traceback.

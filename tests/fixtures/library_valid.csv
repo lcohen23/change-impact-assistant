@@ -1,0 +1,11 @@
+id,title,steps,automation_file,priority
+TC-01,Log in with valid credentials,"1. Open the TaskTrail login page.
+2. Enter the email ""member@example.com"" and a valid password.
+3. Click ""Log in"".
+4. Verify the Projects dashboard is displayed.",tests/e2e/test_login.py,high
+TC-02,Account locks after failed login attempts,"1. Open the TaskTrail login page.
+2. Enter an incorrect password five times in a row.
+3. Verify the message ""Your account is locked for 15 minutes"" is displayed.",,high
+TC-03,Create a project,"1. Log in as a member user.
+2. Click ""New project"" and enter the name ""Alpha"".
+3. Verify the project ""Alpha"" appears on the Projects dashboard.",tests/e2e/test_projects.py,low

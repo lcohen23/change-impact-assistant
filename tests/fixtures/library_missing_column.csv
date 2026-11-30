@@ -1,0 +1,2 @@
+id,title,automation_file
+TC-01,Log in with valid credentials,tests/e2e/test_login.py
