@@ -30,7 +30,7 @@ Working rules for Claude Code in this repository.
 ```
 src/impact_check/      models.py, run_record.py (C7), cli.py (C1), prompt_builder.py (C2),
                        ai_client.py (C3), evidence.py (C4), review.py (C5), export.py (C6), config.py
-prompts/               versioned prompt files, e.g. impact_prompt_v1.md
+src/impact_check/prompts/  versioned prompt files (package data), e.g. impact_prompt_v1.md
 tests/                 pytest tests; tests/fixtures/ for small sample files and saved AI responses
 data/                  test_library.csv, tickets/T01.txt to T10.txt, answer_key/ (do not edit)
 docs/SPEC.md           the build specification

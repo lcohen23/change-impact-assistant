@@ -1,0 +1,49 @@
+"""Shared test setup. Every test runs with a fake API key and a fake Anthropic client,
+so no test can reach the network or see a real key.
+"""
+
+from dataclasses import dataclass, field
+from types import SimpleNamespace
+
+import pytest
+
+from impact_check import ai_client
+
+FAKE_KEY = "sk-test-fake-key-0123456789abcdef"
+EMPTY_REPLY = '{"affected_tests": [], "uncovered": []}'
+
+
+@dataclass
+class FakeAI:
+    """Controls what the fake client returns, and records how it was built and what was sent."""
+
+    reply_text: str = EMPTY_REPLY
+    stop_reason: str = "end_turn"
+    error: Exception | None = None
+    clients: list[dict] = field(default_factory=list)  # keyword arguments of each anthropic.Anthropic(...)
+    requests: list[dict] = field(default_factory=list)  # keyword arguments of each messages.create(...)
+
+
+@pytest.fixture(autouse=True)
+def fake_ai(monkeypatch):
+    """Replace anthropic.Anthropic with a fake for every test, and set a fake IMPACT_API_KEY."""
+    fake = FakeAI()
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            fake.clients.append(kwargs)
+            self.messages = self
+
+        def create(self, **kwargs):
+            fake.requests.append(kwargs)
+            if fake.error is not None:
+                raise fake.error
+            content = [
+                SimpleNamespace(type="thinking", thinking=""),  # adaptive thinking comes first
+                SimpleNamespace(type="text", text=fake.reply_text),
+            ]
+            return SimpleNamespace(stop_reason=fake.stop_reason, content=content)
+
+    monkeypatch.setenv(ai_client.API_KEY_VARIABLE, FAKE_KEY)
+    monkeypatch.setattr(ai_client.anthropic, "Anthropic", FakeClient)
+    return fake

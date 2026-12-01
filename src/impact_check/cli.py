@@ -9,8 +9,11 @@ import io
 import sys
 from pathlib import Path
 
-from impact_check import config
+from impact_check import ai_client, config
+from impact_check.ai_client import MissingCredentialError
+from impact_check.evidence import EvidenceResult, SchemaError, check_quotes, parse_response
 from impact_check.models import TestCase, Ticket
+from impact_check.prompt_builder import build_request, load_prompt
 from impact_check.run_record import LogWriteError, RunRecord, log_path_for, new_run_id
 
 # Exit codes (SPEC Section 1).
@@ -160,11 +163,51 @@ def _run(args: argparse.Namespace, record: RunRecord) -> int:
         test_count=len(tests),
     )
     print(f"Loaded {ticket.file_name} and {len(tests)} tests")
+    return _analyse(ticket, tests, record)
 
-    # TODO Stage 3: replace this stop with C2 (build the prompt) and C3 (call the AI).
-    print("Analysis is not built yet", file=sys.stderr)
+
+def _analyse(ticket: Ticket, tests: list[TestCase], record: RunRecord) -> int:
+    """I2 (SPEC 5): C2 builds the request, C3 sends it, C4 checks the answer. Returns the exit code."""
+    request = build_request(load_prompt(config.PROMPT_VERSION), ticket, tests)  # C2
+    try:
+        reply = ai_client.send(request)  # C3
+    except MissingCredentialError as error:
+        # SPEC 1: a credential error is exit 1. The key was read before any client was made: nothing was sent.
+        print(f"Credential error: {error}", file=sys.stderr)
+        record.input_error(reason=str(error))
+        record.run_ended(outcome="failed", counts={})
+        return EXIT_INPUT_ERROR
+    if reply.status != "ok":
+        # SPEC 5: error or timeout: message naming the cause, no partial results, no export, exit 2.
+        print(f"AI service {reply.status}: {reply.message}", file=sys.stderr)
+        record.ai_response(status=reply.status, duration_s=reply.duration_s)
+        record.run_ended(outcome="failed", counts={})
+        return EXIT_AI_ERROR
+    try:
+        candidates, uncovered = parse_response(reply.text)  # C4 schema check
+    except SchemaError as error:
+        print(f"Schema error: the AI response does not match the schema: {error}", file=sys.stderr)
+        record.ai_response(status="schema_error", duration_s=reply.duration_s)
+        record.run_ended(outcome="failed", counts={})
+        return EXIT_AI_ERROR
+    record.ai_response(status="ok", duration_s=reply.duration_s)
+    result = check_quotes(candidates, uncovered, ticket, tests, record)  # C4 quote check
+    _print_summary(result)
+
+    # TODO Stage 4: replace this stop with C5 (review) and then C6 (export).
+    print("Review is not built yet", file=sys.stderr)
     record.run_ended(outcome="failed", counts={})
     return EXIT_AI_ERROR
+
+
+def _print_summary(result: EvidenceResult) -> None:
+    """Stage 3 stand-in for review: counts only, no quotes or reasons."""
+    likely = sum(item.group == "likely" for item in result.items)
+    possibly = sum(item.group == "possibly" for item in result.items)
+    uncovered = sum(item.kind == "uncovered" for item in result.items)
+    print(f"Suggested: {likely} likely, {possibly} possibly, {uncovered} uncovered; {len(result.removed)} removed")
+    if result.message:
+        print(result.message)
 
 
 def main(argv: list[str] | None = None) -> int:

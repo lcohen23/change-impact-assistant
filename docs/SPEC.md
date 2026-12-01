@@ -59,10 +59,11 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 
 ## 5. AI request and response (I2, NFR-07, NFR-09)
 
-- One request per run to one named model, set in `src/impact_check/config.py`. The prompt lives in `prompts/` with a version number; both are recorded in `run_started`.
+- One request per run to one named model, set in `src/impact_check/config.py`. The prompt lives in `src/impact_check/prompts/` with a version number (package data, loaded with `importlib.resources`); both are recorded in `run_started`.
 - The request holds only: the prompt, the ticket text, and each test's ID, title, and steps.
 - The prompt must: define the two groups (likely: a step performs or checks the changed behavior; possibly: a step depends on it without performing it); state the login rule (a generic "Log in as..." setup step does not count for login or password changes; only steps that work the login page itself count); limit reasons to 25 words; require quotes copied word for word; require each step quote to be one step only.
 - Timeout 50 seconds. No automatic retry. On error, timeout, or schema failure: message naming the cause, no partial results, no export, log `ai_response` with the status, exit 2.
+- Request settings, in `config.py`: effort `medium` (`output_config.effort`; the model's adaptive thinking stays on), `max_tokens` 16000 (one non-streaming request), timeout 50 s, `max_retries` 0.
 - Response schema (anything else fails):
 
 ```json
@@ -110,6 +111,8 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 - A `test_id` or `item_id` is logged as written only if it matches `^[A-Za-z0-9._-]{1,32}$` (an empty ID stays empty); any other value is logged as `<invalid id>`.
 - `run_ended` is written on every exit path once the log exists.
 - If the log cannot be opened or written: print a message naming the log path, exit 1, no traceback. The first line is written before any analysis, so the run stops before the AI is called. No `run_ended` is attempted on a log that has failed.
+- A missing or blank `IMPACT_API_KEY` is logged as `input_error` (reason `IMPACT_API_KEY is not set`) after `run_started`; nothing is sent, the run ends `failed`, exit 1.
+- An answer that stops at `max_tokens` or is a refusal is logged as `ai_response` with status `error`, and the message names the stop reason; exit 2.
 
 ## 10. Build stages (Section 8.1)
 
@@ -133,6 +136,10 @@ Agreed at the Stage 1 review (2026-11-29).
 - **Section 2, rule 5 (empty id):** a test with no ID cannot be named by the AI, matched by the evidence check, or added by the reviewer.
 - **Section 2, missing, unreadable or non-UTF-8 files:** the four rules did not cover a file that cannot be read; this gives a named message and an `input_error` line instead of a crash.
 - **Section 2, library not valid CSV:** a file the CSV reader cannot parse gets the same named message and `input_error` line instead of a crash.
+- **Section 5, prompt in the package:** a regular `pip install .` must find the prompt, so it ships as package data in `src/impact_check/prompts/` instead of a top-level `prompts/` folder (agreed at the Stage 3 review).
+- **Section 5, 50-second timeout:** it is the SDK's wait timeout on the request (`timeout=50`), not a strict stopwatch on the whole call (agreed at the Stage 3 review).
 - **Section 6, rule 2 (step quote fits one step):** the prompt requires one step per quote, and matching against the whole steps cell would let a quote that runs across two steps pass (agreed at the Stage 2 review).
 - **Section 9, log cannot be written:** the spec did not say what happens then; stopping before analysis means no run goes unrecorded, and the user sees the path instead of a traceback.
 - **Section 9, `<invalid id>`:** an unknown test ID comes from the AI and may be free text, so only values shaped like an ID reach the log (agreed at the Stage 2 review).
+- **Section 9, missing key as `input_error`:** the event list has no credential event, and Section 1 already puts credential errors under exit 1 (agreed at the Stage 3 review).
+- **Section 9, cut-off or refused answer as `error`:** the cause is the stop reason, not the schema, so reporting it as `schema_error` would name the wrong cause (agreed at the Stage 3 review).

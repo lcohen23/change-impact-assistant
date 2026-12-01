@@ -39,18 +39,19 @@ def sha256(path):
 
 
 def test_valid_ticket_and_library_load(capsys, tmp_path):
-    """FR-02: a valid ticket and library load; run_started is logged; the run stops at the Stage 3 placeholder."""
+    """FR-02: a valid ticket and library load; run_started is logged; the run goes on through the (fake)
+    AI call and stops at the Stage 4 placeholder."""
     out = tmp_path / "t01.csv"
     code, stdout, stderr = run(capsys, VALID_TICKET, VALID_LIBRARY, out)
 
-    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 3
+    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 4
     assert "Loaded ticket_valid.txt and 3 tests" in stdout
-    assert "Analysis is not built yet" in stderr
+    assert "Review is not built yet" in stderr
     assert "Warning" not in stderr
     events = read_log(out)
-    assert [e["event"] for e in events] == ["run_started", "run_ended"]
+    assert [e["event"] for e in events] == ["run_started", "ai_response", "run_ended"]
     assert events[0]["test_count"] == 3
-    assert events[1]["outcome"] == "failed"
+    assert events[2]["outcome"] == "failed"
     # No export exists yet: the log is the only file written.
     assert [p.name for p in tmp_path.iterdir()] == ["t01.log.jsonl"]
 
@@ -88,7 +89,7 @@ def test_real_test_library_loads(capsys, tmp_path):
     assert all("\n" in t.steps and "\r" not in t.steps for t in tests)
 
     code, stdout, stderr = run(capsys, DATA / "tickets" / "T01.txt", DATA / "test_library.csv", tmp_path / "t01.csv")
-    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 3
+    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 4
     assert "Loaded T01.txt and 50 tests" in stdout
     assert "Warning" not in stderr
 
@@ -197,7 +198,7 @@ def test_out_on_an_input_file_prints_usage_and_writes_no_log(capsys, tmp_path, m
 
 
 @pytest.mark.parametrize("library", [VALID_LIBRARY, DUPLICATE_LIBRARY], ids=["valid-inputs", "rejected-inputs"])
-def test_unwritable_log_stops_the_run_with_exit_1(capsys, tmp_path, library):
+def test_unwritable_log_stops_the_run_with_exit_1(capsys, tmp_path, fake_ai, library):
     """I4: a run log that cannot be opened prints a message naming its path and exits 1, with no traceback,
     before any analysis."""
     log_path = tmp_path / "t.log.jsonl"
@@ -208,7 +209,7 @@ def test_unwritable_log_stops_the_run_with_exit_1(capsys, tmp_path, library):
     assert f"cannot write the run log {log_path}" in stderr
     assert "Traceback" not in stderr
     assert "Loaded" not in stdout
-    assert "Analysis is not built yet" not in stderr
+    assert fake_ai.requests == []  # stopped before any AI request was sent
 
 
 # --- NFR-06: more than 50 tests ---------------------------------------------------
@@ -229,14 +230,15 @@ def test_over_50_tests_warns_and_continues(capsys, tmp_path, count, warned):
     assert ("60-second target" in stderr) is warned
     assert f"Loaded ticket_valid.txt and {count} tests" in stdout
     assert read_log(out)[0]["test_count"] == count
-    assert code == cli.EXIT_AI_ERROR  # the run continued past loading (to the Stage 3 placeholder)
+    assert code == cli.EXIT_AI_ERROR  # the run continued past loading (through the fake AI call to Stage 4)
 
 
 # --- NFR-10 / I4: the run log -------------------------------------------------------
 
 
 def test_log_has_only_listed_fields_and_no_ticket_or_step_text(capsys, tmp_path):
-    """NFR-10, I4: run_started, input_error and run_ended carry only their listed fields; no source text is logged."""
+    """NFR-10, I4: run_started, ai_response, input_error and run_ended carry only their listed fields;
+    no source text is logged."""
     good, bad = tmp_path / "good.csv", tmp_path / "bad.csv"
     run(capsys, VALID_TICKET, VALID_LIBRARY, good)
     run(capsys, VALID_TICKET, DUPLICATE_LIBRARY, bad)
@@ -245,10 +247,11 @@ def test_log_has_only_listed_fields_and_no_ticket_or_step_text(capsys, tmp_path)
     base = {"time", "run_id", "event"}
     listed = {
         "run_started": base | {"model", "prompt_version", "ticket_file", "library_file", "test_count"},
+        "ai_response": base | {"status", "duration_s"},
         "input_error": base | {"reason"},
         "run_ended": base | {"outcome", "counts"},
     }
-    assert [e["event"] for e in events] == ["run_started", "run_ended", "input_error", "run_ended"]
+    assert [e["event"] for e in events] == ["run_started", "ai_response", "run_ended", "input_error", "run_ended"]
     for event in events:
         assert set(event) == listed[event["event"]]
         datetime.fromisoformat(event["time"])  # raises if not ISO 8601
@@ -275,8 +278,8 @@ def test_log_is_named_after_the_export_and_appended(capsys, tmp_path):
     run(capsys, VALID_TICKET, VALID_LIBRARY, out)
     events = read_log(out)
 
-    assert len(events) == 4
-    first_run, second_run = {e["run_id"] for e in events[:2]}, {e["run_id"] for e in events[2:]}
+    assert len(events) == 6  # run_started, ai_response, run_ended for each run
+    first_run, second_run = {e["run_id"] for e in events[:3]}, {e["run_id"] for e in events[3:]}
     assert len(first_run) == 1 and len(second_run) == 1 and first_run != second_run
 
 

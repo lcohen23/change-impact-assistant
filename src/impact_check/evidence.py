@@ -202,13 +202,25 @@ def _test_item(candidate: Candidate, test: TestCase) -> ReviewItem:
 
 
 def check_evidence(raw: str, ticket: Ticket, tests: list[TestCase], record: RunRecord) -> EvidenceResult:
-    """C4, NFR-03: schema check, quote check, duplicates and ordering (SPEC Sections 5 and 6).
+    """C4, NFR-03: schema check, then quote check, duplicates and ordering (SPEC Sections 5 and 6).
 
     A SchemaError is raised before anything is logged, so a bad response gives no partial results.
-    Logs a candidate event per kept test, a removed event per removed item, and a duplicate event
-    per repeated test ID.
     """
     candidates, uncovered = parse_response(raw)
+    return check_quotes(candidates, uncovered, ticket, tests, record)
+
+
+def check_quotes(
+    candidates: list[Candidate],
+    uncovered: list[UncoveredItem],
+    ticket: Ticket,
+    tests: list[TestCase],
+    record: RunRecord,
+) -> EvidenceResult:
+    """C4, NFR-03: quote check, duplicates and ordering (SPEC Section 6) for a response that passed
+    the schema check. Logs a candidate event per kept test, a removed event per removed item, and a
+    duplicate event per repeated test ID.
+    """
     library = {test.id: test for test in tests}
     ticket_text = normalize(ticket.text)
 

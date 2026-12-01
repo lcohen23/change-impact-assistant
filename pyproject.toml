@@ -7,7 +7,7 @@ name = "impact-check"
 version = "0.1.0"
 description = "Suggests which tests a change ticket affects and checks every quote against the source files."
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["anthropic>=2.15,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
@@ -17,6 +17,10 @@ impact-check = "impact_check.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+# The versioned prompts ship inside the package (loaded with importlib.resources).
+impact_check = ["prompts/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
