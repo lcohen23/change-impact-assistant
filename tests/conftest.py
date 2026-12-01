@@ -1,7 +1,9 @@
 """Shared test setup. Every test runs with a fake API key and a fake Anthropic client,
-so no test can reach the network or see a real key.
+so no test can reach the network or see a real key, and with a fake keyboard, so no
+test waits for a reviewer.
 """
 
+import io
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 
@@ -19,7 +21,7 @@ class FakeAI:
 
     reply_text: str = EMPTY_REPLY
     stop_reason: str = "end_turn"
-    error: Exception | None = None
+    error: BaseException | None = None  # raised by create(); KeyboardInterrupt simulates Ctrl+C during the wait
     clients: list[dict] = field(default_factory=list)  # keyword arguments of each anthropic.Anthropic(...)
     requests: list[dict] = field(default_factory=list)  # keyword arguments of each messages.create(...)
 
@@ -47,3 +49,12 @@ def fake_ai(monkeypatch):
     monkeypatch.setenv(ai_client.API_KEY_VARIABLE, FAKE_KEY)
     monkeypatch.setattr(ai_client.anthropic, "Anthropic", FakeClient)
     return fake
+
+
+@pytest.fixture(autouse=True)
+def no_reviewer(monkeypatch):
+    """Review reads from sys.stdin through input(). By default nothing is typed: the first review
+    prompt gets end of input, so a run that reaches review stops there (exit 3). A test that
+    scripts a reviewer replaces sys.stdin itself.
+    """
+    monkeypatch.setattr("sys.stdin", io.StringIO(""))

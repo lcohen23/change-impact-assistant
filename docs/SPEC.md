@@ -9,7 +9,7 @@ impact-check --ticket <file.txt> --library <file.csv> --out <file.csv>
 ```
 
 - Credential: environment variable `IMPACT_API_KEY` only. Never print it, log it, or write it to any file (NFR-02).
-- Exit codes: `0` export written; `1` input or credential error; `2` AI service or schema failure; `3` reviewer quit before export.
+- Exit codes: `0` export written; `1` input or credential error; `2` AI service or schema failure; `3` run stopped before export (quit, Ctrl+C, or end of input).
 - Missing or invalid arguments: print usage, exit 1, write no log (no export folder is known yet).
 - `--out` is also invalid if its folder does not exist or it names a folder: print usage, exit 1, write no log. No folder is created.
 - `--out` is also invalid if it, or its run log (Section 9), resolves to the ticket or library file: print usage, exit 1, write no log (NFR-08).
@@ -88,11 +88,18 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 
 ## 7. Review (C5, FR-07, NFR-04, NFR-05)
 
-- Order shown: likely, possibly, uncovered, then the removed list.
-- Each item on consecutive lines, blank line between items: first line with test ID, title, group, action, automation file; then the reason, the ticket quote, and each step quote on its own line. Uncovered items: the same, with the ticket quote only.
-- Commands: accept, reject, change action (update to retire or back), add `<test id>`, quit.
-- An added test must exist in the library and must not already be in the main list; otherwise refuse and prompt again.
+- Order shown: likely, possibly, uncovered, then the removed list. The review starts with the first item; there is no count summary.
+- Each item on consecutive lines, blank line between items: first line with test ID, title, group, action, automation file; then the reason, the ticket quote, and each step quote on its own line. Uncovered items: the same, with the ticket quote only. Reasons are shown as the AI wrote them, never cut. Line breaks and runs of spaces inside a reason or quote are shown as one space, so each stays on one line. If no test item survived, "No affected tests found" is shown in their place and the review continues.
+- Commands: accept, reject, change action (update to retire or back), add `<test id>`, quit. Typed as `accept` or `a`, `reject` or `r`, `change` or `c`, `add <test id>`, `quit` or `q`, and `finish` at the last prompt. Commands ignore case and surrounding spaces; test IDs are case-sensitive. A command followed by other text is refused.
+- A test item takes accept, reject, or change action. Change action flips update and retire and sets `accepted with changed action`. An uncovered item takes accept or reject. Each item gets one decision, and decisions are final within a run.
+- After the last item, the removed list is shown (test ID, the title if the ID is in the library, the removal reason); then the reviewer adds tests or finishes.
+- `add <test id>` is allowed at any prompt. An added test must exist in the library and must not already be in the main list (which includes rejected items and tests added earlier); otherwise refuse and prompt again. The reviewer chooses the added test's action (update or retire). Its ReviewItem is built by C4 (Section 4), with title and automation_file from the library and no AI reason or quotes.
 - Statuses: `suggested` to `accepted`, `accepted with changed action`, or `rejected`. Added tests start as `added by reviewer`. No other transitions.
+- `quit` at any prompt, or end of input: no export, log `run_ended` with outcome `quit`, exit 3.
+- Ctrl+C at any point of the run, including while waiting for the AI: a message, no traceback, no export, `run_ended` with outcome `quit` once the log exists, exit 3.
+- Each decision is logged as `decision` (item_id, status, final_action); `final_action` is empty for a rejected item and for every uncovered item. An added test is logged as `added` (test_id), then `decision` (status `added by reviewer` and the chosen action). If a log write fails during review: message naming the log path, no export, exit 1.
+- stdout and stderr are written as UTF-8, with characters that cannot be encoded replaced, so redirected output cannot crash the run.
+- C5 takes its input and output as parameters, so a review session can be scripted in tests.
 
 ## 8. Export (C6, FR-08, I3)
 
@@ -132,6 +139,7 @@ Agreed at the Stage 1 review (2026-11-29).
 
 - **Section 1, `--out` folder must exist:** the log goes in the export folder from the first event, so a bad folder is caught before the run starts, and the tool never creates folders.
 - **Section 1, `--out` on an input file:** writing the export or the log over the ticket or library would modify an input, which NFR-08 forbids.
+- **Section 1, exit 3:** Ctrl+C now stops the run at any point, including while waiting for the AI, so exit 3 means the run stopped before export, not only that the reviewer quit (agreed at the Stage 4 review).
 - **Section 2, byte order mark ignored:** Excel's "CSV UTF-8" export starts with one, and without this the first column would not match `id`, so a valid library would be rejected.
 - **Section 2, rule 5 (empty id):** a test with no ID cannot be named by the AI, matched by the evidence check, or added by the reviewer.
 - **Section 2, missing, unreadable or non-UTF-8 files:** the four rules did not cover a file that cannot be read; this gives a named message and an `input_error` line instead of a crash.
@@ -139,6 +147,23 @@ Agreed at the Stage 1 review (2026-11-29).
 - **Section 5, prompt in the package:** a regular `pip install .` must find the prompt, so it ships as package data in `src/impact_check/prompts/` instead of a top-level `prompts/` folder (agreed at the Stage 3 review).
 - **Section 5, 50-second timeout:** it is the SDK's wait timeout on the request (`timeout=50`), not a strict stopwatch on the whole call (agreed at the Stage 3 review).
 - **Section 6, rule 2 (step quote fits one step):** the prompt requires one step per quote, and matching against the whole steps cell would let a quote that runs across two steps pass (agreed at the Stage 2 review).
+- **Section 7, decisions are final:** "no other transitions" allows one decision per item, which settles A2 open question Q3 (set for Stage 4).
+- **Section 7, change action accepts the item:** the spec's only status for it is `accepted with changed action`, so change is one step; an uncovered item has no action and takes only accept or reject (set for Stage 4).
+- **Section 7, removed list, then add or finish:** adding from the removed list needs a prompt after it is shown; that prompt also lets the reviewer add any library test, and `add` works at every other prompt too (set for Stage 4).
+- **Section 7, action for an added test:** an added test has no AI suggestion, so the reviewer chooses update or retire (set for Stage 4).
+- **Section 7, end of input:** it stops the review like `quit`, so a review with no one typing never exports and still ends its log with `run_ended` (set for Stage 4).
+- **Section 7, Ctrl+C at any point:** Ctrl+C while loading or waiting for the AI gave a traceback; it now stops the run like `quit` wherever it comes (agreed at the Stage 4 review).
+- **Section 7, reasons in full and "No affected tests found":** the reviewer judges what the AI actually wrote, so a reason over 25 words is shown, not cut; Section 6 rule 8's message appears where the test items would be (set for Stage 4).
+- **Section 7, one line per reason and quote:** a ticket quote may span a line break in the ticket, and showing it as written would break the one-line-per-quote layout (agreed at the Stage 4 review).
+- **Section 7, typed commands and shortcuts:** the spec named the commands but not what is typed; one-letter forms make review faster; test IDs keep their case because the library is matched exactly (agreed at the Stage 4 review).
+- **Section 7, rejected and added tests count as listed:** decisions are final, so a rejected test cannot come back through `add`, and a test cannot be added twice (agreed at the Stage 4 review).
+- **Section 7, added items built by C4:** Section 4 says only C4 creates ReviewItems, so C5 asks C4 to build an added test's item (agreed at the Stage 4 review).
+- **Section 7, `added` then `decision`:** `added` has no action field, so the `decision` event keeps the chosen action in the log and gives every item exactly one `decision` (agreed at the Stage 4 review).
+- **Section 7, empty `final_action`:** a rejected item is never exported and an uncovered item has no action, so neither has a final action (agreed at the Stage 4 review).
+- **Section 7, no count summary:** the Stage 3 count line was a stand-in for review; the items themselves now show what was suggested (agreed at the Stage 4 review).
+- **Section 7, UTF-8 output:** on Windows, redirected output uses the local code page, and one character from the AI outside it would crash the run (agreed at the Stage 4 review).
+- **Section 7, log failure during review:** the Section 9 rule also applies during review: message naming the log path, no export, exit 1 (set for Stage 4).
+- **Section 7, scripted input and output:** C5 takes its input and output as parameters so tests can script a session without a terminal (set for Stage 4).
 - **Section 9, log cannot be written:** the spec did not say what happens then; stopping before analysis means no run goes unrecorded, and the user sees the path instead of a traceback.
 - **Section 9, `<invalid id>`:** an unknown test ID comes from the AI and may be free text, so only values shaped like an ID reach the log (agreed at the Stage 2 review).
 - **Section 9, missing key as `input_error`:** the event list has no credential event, and Section 1 already puts credential errors under exit 1 (agreed at the Stage 3 review).

@@ -201,6 +201,22 @@ def _test_item(candidate: Candidate, test: TestCase) -> ReviewItem:
     )
 
 
+def added_item(test: TestCase, action: str) -> ReviewItem:
+    """FR-05, SPEC 7: build the ReviewItem for a test the reviewer added. C5 calls this, so C4 stays the
+    only place ReviewItems are created. title and automation_file come from the library. There is no AI
+    group, action, reason or quote. An added test starts as "added by reviewer" with the reviewer's action.
+    """
+    return ReviewItem(
+        item_id=test.id,  # like a test item, an added item uses its test ID as item_id
+        kind="added",
+        test_id=test.id,
+        title=test.title,
+        automation_file=test.automation_file or NO_AUTOMATION,  # FR-05: blank becomes "none"
+        status="added by reviewer",
+        final_action=action,
+    )
+
+
 def check_evidence(raw: str, ticket: Ticket, tests: list[TestCase], record: RunRecord) -> EvidenceResult:
     """C4, NFR-03: schema check, then quote check, duplicates and ordering (SPEC Sections 5 and 6).
 

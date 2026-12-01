@@ -1,0 +1,43 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "retire",
+      "reason": "The test checks five attempts and a 15-minute lock; the ticket changes this to three attempts and 30 minutes, so the test is obsolete.",
+      "ticket_quote": "After three failed login attempts in a row, the account is locked for 30 minutes.",
+      "step_quotes": [
+        "Enter an incorrect password five times in a row.",
+        "Verify the message \"Your account is locked for 15 minutes\" is displayed."
+      ]
+    },
+    {
+      "test_id": "TC-03",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Creating a project starts by logging in, and a locked account could block that step.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Log in as a member user."]
+    },
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Valid logins use the same login page that now shows the lockout message.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": ["Open the login page."]
+    },
+    {
+      "test_id": "TC-07",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Password reset is blocked while the account is locked.",
+      "ticket_quote": "Users can't reset their password while the account is locked.",
+      "step_quotes": ["Click \"Forgot password\"."]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Users can't reset their password while the account is locked."},
+    {"ticket_quote": "Admins can unlock an account early."}
+  ]
+}

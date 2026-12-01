@@ -40,18 +40,18 @@ def sha256(path):
 
 def test_valid_ticket_and_library_load(capsys, tmp_path):
     """FR-02: a valid ticket and library load; run_started is logged; the run goes on through the (fake)
-    AI call and stops at the Stage 4 placeholder."""
+    AI call into review, where nothing is typed (end of input), so it stops there."""
     out = tmp_path / "t01.csv"
     code, stdout, stderr = run(capsys, VALID_TICKET, VALID_LIBRARY, out)
 
-    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 4
+    assert code == cli.EXIT_QUIT  # no reviewer input in this test
     assert "Loaded ticket_valid.txt and 3 tests" in stdout
-    assert "Review is not built yet" in stderr
+    assert "Review stopped (end of input)" in stdout
     assert "Warning" not in stderr
     events = read_log(out)
     assert [e["event"] for e in events] == ["run_started", "ai_response", "run_ended"]
     assert events[0]["test_count"] == 3
-    assert events[2]["outcome"] == "failed"
+    assert events[2]["outcome"] == "quit"
     # No export exists yet: the log is the only file written.
     assert [p.name for p in tmp_path.iterdir()] == ["t01.log.jsonl"]
 
@@ -89,7 +89,7 @@ def test_real_test_library_loads(capsys, tmp_path):
     assert all("\n" in t.steps and "\r" not in t.steps for t in tests)
 
     code, stdout, stderr = run(capsys, DATA / "tickets" / "T01.txt", DATA / "test_library.csv", tmp_path / "t01.csv")
-    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 4
+    assert code == cli.EXIT_QUIT  # reached review; no reviewer input in this test
     assert "Loaded T01.txt and 50 tests" in stdout
     assert "Warning" not in stderr
 
@@ -230,7 +230,7 @@ def test_over_50_tests_warns_and_continues(capsys, tmp_path, count, warned):
     assert ("60-second target" in stderr) is warned
     assert f"Loaded ticket_valid.txt and {count} tests" in stdout
     assert read_log(out)[0]["test_count"] == count
-    assert code == cli.EXIT_AI_ERROR  # the run continued past loading (through the fake AI call to Stage 4)
+    assert code == cli.EXIT_QUIT  # the run continued past loading, through the fake AI call, into review
 
 
 # --- NFR-10 / I4: the run log -------------------------------------------------------

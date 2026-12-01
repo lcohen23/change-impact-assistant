@@ -11,16 +11,17 @@ from pathlib import Path
 
 from impact_check import ai_client, config
 from impact_check.ai_client import MissingCredentialError
-from impact_check.evidence import EvidenceResult, SchemaError, check_quotes, parse_response
+from impact_check.evidence import SchemaError, check_quotes, parse_response
 from impact_check.models import TestCase, Ticket
 from impact_check.prompt_builder import build_request, load_prompt
+from impact_check.review import ReviewQuit, review
 from impact_check.run_record import LogWriteError, RunRecord, log_path_for, new_run_id
 
 # Exit codes (SPEC Section 1).
 EXIT_EXPORTED = 0
 EXIT_INPUT_ERROR = 1  # input or credential error
 EXIT_AI_ERROR = 2  # AI service or schema failure
-EXIT_QUIT = 3  # reviewer quit before export
+EXIT_QUIT = 3  # run stopped before export (quit, Ctrl+C, or end of input)
 
 REQUIRED_COLUMNS = ("id", "title", "steps", "automation_file")
 TIMED_TEST_LIMIT = 50  # NFR-06: the 60-second target covers up to 50 tests
@@ -167,7 +168,9 @@ def _run(args: argparse.Namespace, record: RunRecord) -> int:
 
 
 def _analyse(ticket: Ticket, tests: list[TestCase], record: RunRecord) -> int:
-    """I2 (SPEC 5): C2 builds the request, C3 sends it, C4 checks the answer. Returns the exit code."""
+    """I2 (SPEC 5): C2 builds the request, C3 sends it, C4 checks the answer, C5 runs the review.
+    Returns the exit code. A log write that fails during review raises LogWriteError: main() exits 1.
+    """
     request = build_request(load_prompt(config.PROMPT_VERSION), ticket, tests)  # C2
     try:
         reply = ai_client.send(request)  # C3
@@ -192,26 +195,47 @@ def _analyse(ticket: Ticket, tests: list[TestCase], record: RunRecord) -> int:
         return EXIT_AI_ERROR
     record.ai_response(status="ok", duration_s=reply.duration_s)
     result = check_quotes(candidates, uncovered, ticket, tests, record)  # C4 quote check
-    _print_summary(result)
+    try:
+        review(result, tests, record)  # C5: every item gets one decision
+    except ReviewQuit as stop:
+        # SPEC 1, FR-07: quit or end of input before export: nothing is written, exit 3.
+        print(f"Review stopped ({stop}): nothing exported.")
+        record.run_ended(outcome="quit", counts={})
+        return EXIT_QUIT
 
-    # TODO Stage 4: replace this stop with C5 (review) and then C6 (export).
-    print("Review is not built yet", file=sys.stderr)
+    # TODO Stage 5: replace this stop with C6 (export gate and CSV) for the reviewed items.
+    print("Export is not built yet", file=sys.stderr)
     record.run_ended(outcome="failed", counts={})
     return EXIT_AI_ERROR
 
 
-def _print_summary(result: EvidenceResult) -> None:
-    """Stage 3 stand-in for review: counts only, no quotes or reasons."""
-    likely = sum(item.group == "likely" for item in result.items)
-    possibly = sum(item.group == "possibly" for item in result.items)
-    uncovered = sum(item.kind == "uncovered" for item in result.items)
-    print(f"Suggested: {likely} likely, {possibly} possibly, {uncovered} uncovered; {len(result.removed)} removed")
-    if result.message:
-        print(result.message)
+def _run_until_ctrl_c(args: argparse.Namespace, record: RunRecord) -> int:
+    """SPEC 7: Ctrl+C at any point of the run (loading, waiting for the AI, review) stops it like a
+    quit: a message, no traceback, no export, run_ended outcome quit once the log exists, exit 3.
+    """
+    try:
+        return _run(args, record)
+    except KeyboardInterrupt:
+        print("\nRun stopped (Ctrl+C): nothing exported.")  # "\n": the cursor may be on a prompt line
+        if record.log_started and not record.ended and not record.log_failed:
+            record.run_ended(outcome="quit", counts={})  # a LogWriteError here reaches main(): exit 1
+        return EXIT_QUIT
+
+
+def _use_utf8_output() -> None:
+    """Write stdout and stderr as UTF-8, replacing anything that cannot be encoded. Review prints the
+    AI's text; when output is redirected on Windows, Python would otherwise use the local code page,
+    and one character outside it would crash the run. Streams that are not text files (a test's
+    StringIO, or None without a console) are left alone.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def main(argv: list[str] | None = None) -> int:
     """FR-01: run impact-check and return the exit code (SPEC Section 1)."""
+    _use_utf8_output()
     parser = build_parser()
     try:
         args = parse_args(parser, argv)
@@ -223,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
 
     record = RunRecord(new_run_id(), log_path_for(args.out))
     try:
-        return _run(args, record)
+        return _run_until_ctrl_c(args, record)
     except LogWriteError as error:
         # I4: a run log that cannot be opened or written stops the run: message naming the path, exit 1.
         # The first log line is written before any analysis, so an unusable log is caught first.

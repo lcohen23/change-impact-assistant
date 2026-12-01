@@ -48,30 +48,28 @@ def http_error(error_class, status, message):
 
 def test_success_path(capsys, tmp_path, fake_ai):
     """I2 (SPEC 5): C2, C3 and C4 run in order. ai_response (ok, duration_s) is logged before the
-    candidates, a summary is printed, and the run stops at the Stage 4 placeholder with no export.
+    candidates, and review shows the first item (nothing is typed, so it stops there) with no export.
     """
     fake_ai.reply_text = VALID_REPLY
     out = tmp_path / "t01.csv"
     code, stdout, stderr = run(capsys, out)
 
-    assert code == cli.EXIT_AI_ERROR  # temporary until Stage 4
-    assert "Suggested: 1 likely, 1 possibly, 1 uncovered; 0 removed" in stdout
+    assert code == cli.EXIT_QUIT  # no reviewer input in this test
+    assert "TC-02 | Account locks after failed login attempts | group: likely" in stdout
     assert "No affected tests found" not in stdout
-    assert "Review is not built yet" in stderr
     log = read_log(out)
     assert [e["event"] for e in log] == ["run_started", "ai_response", "candidate", "candidate", "run_ended"]
     assert log[1]["status"] == "ok"
     assert isinstance(log[1]["duration_s"], float) and log[1]["duration_s"] >= 0
-    assert log[-1]["outcome"] == "failed"
+    assert log[-1]["outcome"] == "quit"
     assert len(fake_ai.requests) == 1  # one request per run
     assert [p.name for p in tmp_path.iterdir()] == ["t01.log.jsonl"]  # no export
 
 
 def test_no_test_items_prints_no_affected_tests_found(capsys, tmp_path):
-    """SPEC 6 rule 8: the summary says "No affected tests found" when no test item survives."""
+    """SPEC 6 rule 8: review shows "No affected tests found" when no test item survives."""
     _, stdout, _ = run(capsys, tmp_path / "t.csv")  # the fake's default reply is empty
 
-    assert "Suggested: 0 likely, 0 possibly, 0 uncovered; 0 removed" in stdout
     assert "No affected tests found" in stdout
 
 
@@ -103,7 +101,7 @@ def test_api_error_or_timeout_exits_2_logged_no_export(capsys, tmp_path, fake_ai
     assert log[1]["status"] == status
     assert log[1]["duration_s"] >= 0
     assert log[2]["outcome"] == "failed"
-    assert "Suggested" not in stdout  # no partial results
+    assert "Removed by the evidence check" not in stdout  # no partial results: review never started
     assert len(fake_ai.requests) == 1  # sent once: no automatic retry
     assert [p.name for p in tmp_path.iterdir()] == ["t.log.jsonl"]  # no export
 
@@ -160,7 +158,7 @@ def test_schema_failure_exits_2_with_schema_error(capsys, tmp_path, fake_ai, rep
     log = read_log(out)
     assert [e["event"] for e in log] == ["run_started", "ai_response", "run_ended"]
     assert log[1]["status"] == "schema_error"
-    assert "Suggested" not in stdout
+    assert "Removed by the evidence check" not in stdout  # review never started
 
 
 # --- What is sent ----------------------------------------------------------------------------

@@ -27,7 +27,11 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder) / "live_check.csv"
         command = [sys.executable, "-m", "impact_check.cli", "--ticket", str(TICKET), "--library", str(LIBRARY), "--out", str(out)]
-        completed = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+        # Since Stage 4 the run ends in review. stdin=DEVNULL gives end of input at the first prompt
+        # (exit 3) instead of waiting for a reviewer. The tool writes its output as UTF-8.
+        completed = subprocess.run(
+            command, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8"
+        )
         print(f"exit code: {completed.returncode}")
         print("--- stdout\n" + completed.stdout + "--- stderr\n" + completed.stderr + "--- run log")
         log = out.with_name("live_check.log.jsonl")
