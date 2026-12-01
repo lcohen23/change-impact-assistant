@@ -77,7 +77,7 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 ## 6. Evidence check (C4, NFR-03, Section 7.5)
 
 1. Normalize before matching: collapse every run of whitespace to one space and strip ends; map curly and variant double quotes to `"` and curly and variant single quotes and apostrophes to `'`. Matching is otherwise exact and case-sensitive.
-2. A ticket quote must appear in the normalized ticket text. Each step quote must appear in the normalized steps of that same test. The test ID must exist in the library. An empty quote counts as not found.
+2. A ticket quote must appear in the normalized ticket text. Each step quote must fit inside one normalized step of that same test (one line of the steps cell), so a quote that runs across two steps is not found. The test ID must exist in the library. An empty quote counts as not found.
 3. If any check fails, the whole item goes to the removed list with its reason. Partly supported items are never kept.
 4. Uncovered items need their ticket quote found; otherwise they are removed with reason `ticket quote not found`.
 5. Duplicate test ID: keep the first, log the duplicate.
@@ -107,6 +107,7 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 - Events: `run_started` (model, prompt_version, ticket_file, library_file, test_count), `input_error` (reason), `ai_response` (status `ok` | `error` | `timeout` | `schema_error`, duration_s), `candidate` (test_id, group, action), `removed` (item_id, test_id, reason), `duplicate` (test_id), `decision` (item_id, status, final_action), `added` (test_id), `run_ended` (outcome `exported` | `failed` | `quit`, counts).
 - `duplicate` is a small addition to the I4 list, for the Section 7.5 rule "logs the duplicate".
 - Never log ticket text, test steps, quotes, reasons, or credentials.
+- A `test_id` or `item_id` is logged as written only if it matches `^[A-Za-z0-9._-]{1,32}$` (an empty ID stays empty); any other value is logged as `<invalid id>`.
 - `run_ended` is written on every exit path once the log exists.
 - If the log cannot be opened or written: print a message naming the log path, exit 1, no traceback. The first line is written before any analysis, so the run stops before the AI is called. No `run_ended` is attempted on a log that has failed.
 
@@ -132,4 +133,6 @@ Agreed at the Stage 1 review (2026-11-29).
 - **Section 2, rule 5 (empty id):** a test with no ID cannot be named by the AI, matched by the evidence check, or added by the reviewer.
 - **Section 2, missing, unreadable or non-UTF-8 files:** the four rules did not cover a file that cannot be read; this gives a named message and an `input_error` line instead of a crash.
 - **Section 2, library not valid CSV:** a file the CSV reader cannot parse gets the same named message and `input_error` line instead of a crash.
+- **Section 6, rule 2 (step quote fits one step):** the prompt requires one step per quote, and matching against the whole steps cell would let a quote that runs across two steps pass (agreed at the Stage 2 review).
 - **Section 9, log cannot be written:** the spec did not say what happens then; stopping before analysis means no run goes unrecorded, and the user sees the path instead of a traceback.
+- **Section 9, `<invalid id>`:** an unknown test ID comes from the AI and may be free text, so only values shaped like an ID reach the log (agreed at the Stage 2 review).

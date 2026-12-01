@@ -1,0 +1,26 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Valid logins use the same login page, but the test never fails an attempt.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": ["Open the TaskTrail login page."]
+    },
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "Lockout now comes after three attempts and lasts 30 minutes, not five attempts and 15 minutes.",
+      "ticket_quote": "After three failed login attempts in a row, the account is locked for 30 minutes.",
+      "step_quotes": [
+        "Enter an incorrect password five times in a row.",
+        "Verify the message \"Your account is locked for 15 minutes\" is displayed."
+      ]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Users can't reset their password while the account is locked."}
+  ]
+}

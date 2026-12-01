@@ -1,0 +1,27 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Three step quotes, but only possibly affected.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": [
+        "Open the TaskTrail login page.",
+        "Click \"Log in\".",
+        "Verify the Projects dashboard is displayed."
+      ]
+    },
+    {
+      "test_id": "TC-03",
+      "group": "likely",
+      "action": "retire",
+      "reason": "One step quote, likely affected.",
+      "ticket_quote": "After three failed login attempts",
+      "step_quotes": ["Log in as a member user."]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Users can't reset their password"}
+  ]
+}

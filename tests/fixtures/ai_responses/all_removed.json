@@ -1,0 +1,23 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-99",
+      "group": "likely",
+      "action": "update",
+      "reason": "A test that is not in the library.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Open the TaskTrail login page."]
+    },
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "A ticket quote that is not in the ticket.",
+      "ticket_quote": "Admins can unlock an account early.",
+      "step_quotes": ["Open the TaskTrail login page."]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Users can't reset their password"}
+  ]
+}

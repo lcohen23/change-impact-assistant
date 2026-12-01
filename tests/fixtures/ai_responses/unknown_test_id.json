@@ -1,0 +1,13 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-99",
+      "group": "likely",
+      "action": "update",
+      "reason": "This test checks the lockout.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Open the TaskTrail login page."]
+    }
+  ],
+  "uncovered": []
+}

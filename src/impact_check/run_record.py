@@ -3,11 +3,14 @@
 There is one method per log event. Each takes exactly the fields SPEC Section 9
 lists for that event, as keyword-only arguments, so any other field is a
 TypeError. Fields with a fixed list of values are checked against that list.
+Every test_id and item_id passes through _loggable_id(), so an ID the AI made up
+cannot carry free text into the log.
 The log holds IDs, statuses, file names and counts only: never ticket text,
 steps, quotes, reasons, or credentials (NFR-10).
 """
 
 import json
+import re
 import secrets
 from datetime import datetime
 from pathlib import Path
@@ -16,6 +19,9 @@ from impact_check.models import ACTIONS, GROUPS, REMOVED_REASONS, STATUSES, LogE
 
 AI_STATUSES = ("ok", "error", "timeout", "schema_error")
 OUTCOMES = ("exported", "failed", "quit")
+
+INVALID_ID = "<invalid id>"
+_ID_PATTERN = re.compile(r"[A-Za-z0-9._-]{1,32}")  # used with fullmatch: the whole ID must fit
 
 
 def new_run_id() -> str:
@@ -36,6 +42,18 @@ def _require(name: str, value: object, allowed: tuple) -> None:
     """NFR-10: refuse a value that is not on the SPEC's fixed list, so free text cannot reach the log."""
     if value not in allowed:
         raise ValueError(f"{name} must be one of {allowed}, got {value!r}")
+
+
+def _loggable_id(value: str) -> str:
+    """NFR-10: return an ID as it may appear in the log.
+
+    An ID that matches ^[A-Za-z0-9._-]{1,32}$ is logged as written. "" stays "" (no ID, as on a
+    removed uncovered item). Anything else becomes "<invalid id>", because an ID the AI made up
+    may be free text. fullmatch is used instead of "$", which would also accept a trailing newline.
+    """
+    if value == "" or _ID_PATTERN.fullmatch(value):
+        return value
+    return INVALID_ID
 
 
 class RunRecord:
@@ -100,26 +118,30 @@ class RunRecord:
         """I4: log one affected test the AI suggested (no reason or quotes)."""
         _require("group", group, GROUPS)
         _require("action", action, ACTIONS)
-        self._append("candidate", {"test_id": test_id, "group": group, "action": action})
+        self._append("candidate", {"test_id": _loggable_id(test_id), "group": group, "action": action})
 
     def removed(self, *, item_id: str, test_id: str, reason: str) -> None:
         """I4: log an item the evidence check removed, with its fixed removal reason."""
         _require("reason", reason, REMOVED_REASONS)
-        self._append("removed", {"item_id": item_id, "test_id": test_id, "reason": reason})
+        self._append(
+            "removed", {"item_id": _loggable_id(item_id), "test_id": _loggable_id(test_id), "reason": reason}
+        )
 
     def duplicate(self, *, test_id: str) -> None:
         """I4: log a test ID the AI returned more than once (SPEC Section 6, rule 5)."""
-        self._append("duplicate", {"test_id": test_id})
+        self._append("duplicate", {"test_id": _loggable_id(test_id)})
 
     def decision(self, *, item_id: str, status: str, final_action: str) -> None:
         """I4: log a reviewer decision. final_action is "" where no action applies."""
         _require("status", status, STATUSES)
         _require("final_action", final_action, ACTIONS + ("",))
-        self._append("decision", {"item_id": item_id, "status": status, "final_action": final_action})
+        self._append(
+            "decision", {"item_id": _loggable_id(item_id), "status": status, "final_action": final_action}
+        )
 
     def added(self, *, test_id: str) -> None:
         """I4: log a test the reviewer added."""
-        self._append("added", {"test_id": test_id})
+        self._append("added", {"test_id": _loggable_id(test_id)})
 
     def run_ended(self, *, outcome: str, counts: dict[str, int]) -> None:
         """I4, NFR-10: log the end of the run. counts maps names to whole numbers only."""

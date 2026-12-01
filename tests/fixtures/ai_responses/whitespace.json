@@ -1,0 +1,18 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "The lockout rule changes.",
+      "ticket_quote": "  the account is locked for 30 minutes.\nThe message on   the login page  ",
+      "step_quotes": [
+        "Enter an incorrect\n   password five times in a row.",
+        "\tVerify the message \"Your account is locked for 15 minutes\"\r\nis displayed. "
+      ]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Users can't reset\ntheir  password"}
+  ]
+}

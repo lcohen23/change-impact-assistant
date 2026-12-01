@@ -1,0 +1,13 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Uses the login button.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": ["click \"log in\"."]
+    }
+  ],
+  "uncovered": []
+}

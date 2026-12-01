@@ -1,0 +1,31 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "The lockout test with the 15 minute message",
+      "group": "likely",
+      "action": "update",
+      "reason": "The AI wrote a description instead of a test ID.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Enter an incorrect password five times in a row."]
+    },
+    {
+      "test_id": "The lockout test with the 15 minute message",
+      "group": "possibly",
+      "action": "update",
+      "reason": "The same description again.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Enter an incorrect password five times in a row."]
+    },
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "The lockout rule changes.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Enter an incorrect password five times in a row."]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Admins can unlock an account early."}
+  ]
+}

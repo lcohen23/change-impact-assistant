@@ -1,0 +1,19 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Uses the login page whose message changes.",
+      "ticket_quote": "changes to “Your account is locked for 30 minutes”",
+      "step_quotes": [
+        "Click “Log in”.",
+        "Enter the email „member@example.com“ and a valid password."
+      ]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": "Users can’t reset their password"},
+    {"ticket_quote": "Users canʼt reset their password while the account is locked."}
+  ]
+}

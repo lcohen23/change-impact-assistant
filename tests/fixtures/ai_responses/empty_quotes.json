@@ -1,0 +1,23 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Uses the login page.",
+      "ticket_quote": "",
+      "step_quotes": ["Open the TaskTrail login page."]
+    },
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "The lockout changes.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Enter an incorrect password five times in a row.", "   "]
+    }
+  ],
+  "uncovered": [
+    {"ticket_quote": ""}
+  ]
+}

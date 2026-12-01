@@ -1,0 +1,36 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "Same step quoted twice, so it counts once.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": [
+        "Enter an incorrect password five times in a row.",
+        "Enter an incorrect password  five times\nin a row."
+      ]
+    },
+    {
+      "test_id": "TC-01",
+      "group": "likely",
+      "action": "update",
+      "reason": "One step quote.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": ["Click \"Log in\"."]
+    },
+    {
+      "test_id": "TC-03",
+      "group": "likely",
+      "action": "update",
+      "reason": "Three step quotes.",
+      "ticket_quote": "After three failed login attempts",
+      "step_quotes": [
+        "Log in as a member user.",
+        "Click \"New project\"",
+        "Verify the project \"Alpha\" appears"
+      ]
+    }
+  ],
+  "uncovered": []
+}

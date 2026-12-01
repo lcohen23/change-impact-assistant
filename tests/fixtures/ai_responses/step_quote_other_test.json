@@ -1,0 +1,13 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-03",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Creating a project starts on the login page.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": ["Open the TaskTrail login page."]
+    }
+  ],
+  "uncovered": []
+}

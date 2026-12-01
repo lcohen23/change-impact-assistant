@@ -1,0 +1,37 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "The lockout rule changes.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Enter an incorrect password five times in a row."]
+    },
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "The login page is redesigned.",
+      "ticket_quote": "The login page is redesigned",
+      "step_quotes": ["Open the TaskTrail login page."]
+    },
+    {
+      "test_id": "TC-02",
+      "group": "possibly",
+      "action": "retire",
+      "reason": "Second answer for the same test.",
+      "ticket_quote": "the account is locked for 30 minutes",
+      "step_quotes": ["Open the TaskTrail login page."]
+    },
+    {
+      "test_id": "TC-01",
+      "group": "possibly",
+      "action": "update",
+      "reason": "Second answer for the same test, this time with a real quote.",
+      "ticket_quote": "The message on the login page changes",
+      "step_quotes": ["Open the TaskTrail login page."]
+    }
+  ],
+  "uncovered": []
+}

@@ -1,0 +1,13 @@
+{
+  "affected_tests": [
+    {
+      "test_id": "TC-02",
+      "group": "likely",
+      "action": "update",
+      "reason": "The lockout length changes.",
+      "ticket_quote": "the account is locked for 15 minutes",
+      "step_quotes": ["Enter an incorrect password five times in a row."]
+    }
+  ],
+  "uncovered": []
+}
