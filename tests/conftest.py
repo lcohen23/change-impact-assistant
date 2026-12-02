@@ -1,9 +1,10 @@
-"""Shared test setup. Every test runs with a fake API key and a fake Anthropic client,
-so no test can reach the network or see a real key, and with a fake keyboard, so no
-test waits for a reviewer.
+"""Shared test setup. Every test runs with a fake API key, a fake Anthropic client and the
+network blocked, so no test can reach the network or see a real key, and with a fake
+keyboard, so no test waits for a reviewer.
 """
 
 import io
+import socket
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 
@@ -49,6 +50,30 @@ def fake_ai(monkeypatch):
     monkeypatch.setenv(ai_client.API_KEY_VARIABLE, FAKE_KEY)
     monkeypatch.setattr(ai_client.anthropic, "Anthropic", FakeClient)
     return fake
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """No test may use the network. Every socket connection and address lookup is refused and
+    recorded, and a test that tried one fails, even if the code under test caught the error
+    (a failed connection becomes an AI error the tool handles, so the test itself could pass).
+    """
+    tried = []  # every address this test tried to reach
+
+    def refuse_connect(sock, address):
+        tried.append(address)
+        raise OSError(f"network blocked in tests: tried to connect to {address}")
+
+    def refuse_lookup(host, port, *args, **kwargs):
+        tried.append((host, port))
+        raise OSError(f"network blocked in tests: tried to look up {host}")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse_connect)
+    monkeypatch.setattr(socket.socket, "connect_ex", refuse_connect)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse_lookup)
+    yield
+    if tried:
+        pytest.fail(f"the test tried the network: {tried}", pytrace=False)
 
 
 @pytest.fixture(autouse=True)
