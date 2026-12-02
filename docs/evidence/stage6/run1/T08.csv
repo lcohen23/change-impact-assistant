@@ -1,0 +1,4 @@
+﻿run_id,type,test_id,title,status,action,automation_file,reason,ticket_quote,step_quotes
+20261202-023042-28dc068a,test,TC-41,Invite a new user to the team,accepted,update,tests/e2e/team/test_invites.py,Invite flow's role selection now includes Viewer; the test only selects Member and should cover the new option.,Admins choose the role when inviting someone to the team,"Enter the email ""newuser@example.com"" and select the role ""Member""."
+20261202-023042-28dc068a,test,TC-42,Change a user's role,accepted,update,tests/e2e/team/test_roles.py,"Role change in Team settings now offers Viewer, including upgrading a Viewer to a Member; the test covers only Member to Admin.",or when changing a person's role in Team settings,"Change a member's role from ""Member"" to ""Admin""."
+20261202-023042-28dc068a,uncovered,,,accepted,,,,Viewers can open projects and tasks but cannot edit them or post comments.,

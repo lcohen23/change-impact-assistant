@@ -1,0 +1,11 @@
+{"time": "2026-12-02T02:30:18-05:00", "run_id": "20261202-023018-7f90bc79", "event": "run_started", "model": "claude-sonnet-5-5", "prompt_version": "v1", "ticket_file": "data\\tickets\\T05.txt", "library_file": "data\\test_library.csv", "test_count": 50}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "ai_response", "status": "ok", "duration_s": 5.32}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "candidate", "test_id": "TC-23", "group": "likely", "action": "update"}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "candidate", "test_id": "TC-26", "group": "likely", "action": "update"}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "candidate", "test_id": "TC-33", "group": "possibly", "action": "update"}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "decision", "item_id": "TC-23", "status": "accepted", "final_action": "update"}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "decision", "item_id": "TC-26", "status": "accepted", "final_action": "update"}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "decision", "item_id": "TC-33", "status": "accepted", "final_action": "update"}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "decision", "item_id": "U1", "status": "accepted", "final_action": ""}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "decision", "item_id": "U2", "status": "accepted", "final_action": ""}
+{"time": "2026-12-02T02:30:24-05:00", "run_id": "20261202-023018-7f90bc79", "event": "run_ended", "outcome": "exported", "counts": {"tests_suggested": 3, "uncovered_suggested": 2, "removed": 0, "duplicates": 0, "accepted": 5, "accepted_changed": 0, "rejected": 0, "added": 0, "exported_rows": 5}}

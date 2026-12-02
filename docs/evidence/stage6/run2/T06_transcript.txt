@@ -1,0 +1,37 @@
+Loaded T06.txt and 50 tests
+
+TC-18 | Archive a project | group: likely | action: update | automation: tests/e2e/projects/test_archive.py
+Reason: Archiving is now the only way to remove a project from the active list; the test should confirm this and no delete option exists.
+Ticket quote: Archiving is now the only way to take a project off the active list.
+Step quote: Verify the project no longer appears in the active project list.
+Decision for TC-18 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-18: accepted (final action: update)
+
+TC-20 | Delete a project | group: likely | action: retire | automation: tests/e2e/projects/test_project_crud.py
+Reason: Test deletes a project, which is no longer possible because the Delete button was removed.
+Ticket quote: Projects can no longer be deleted by anyone, including admins.
+Step quote: Open the project settings and click "Delete project".
+Decision for TC-20 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-20: accepted (final action: retire)
+
+TC-44 | Members cannot delete projects they do not own | group: likely | action: retire | automation: tests/e2e/team/test_permissions.py
+Reason: The Delete project button no longer exists for anyone, so checking it is hidden from non-owners is meaningless.
+Ticket quote: The Delete button has been removed from Project settings.
+Step quote: Verify the "Delete project" button is not shown.
+Decision for TC-44 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-44: accepted (final action: retire)
+
+TC-15 | Delete account | group: possibly | action: update | automation: tests/e2e/settings/test_delete_account.py
+Reason: Account deletion depends on project ownership; owners can no longer delete projects, so the precondition handling may need revisiting.
+Ticket quote: Projects can no longer be deleted by anyone, including admins.
+Step quote: Log in as a member user who owns no projects.
+Decision for TC-15 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-15: accepted (final action: update)
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 4 rows to docs\evidence\stage6\run2\T06.csv
+Run log: docs\evidence\stage6\run2\T06.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 8.27 s

@@ -1,0 +1,28 @@
+Loaded T08.txt and 50 tests
+
+TC-41 | Invite a new user to the team | group: likely | action: update | automation: tests/e2e/team/test_invites.py
+Reason: Invite flow's role selection now includes Viewer; the test only selects Member and should cover the new option.
+Ticket quote: Admins choose the role when inviting someone to the team
+Step quote: Enter the email "newuser@example.com" and select the role "Member".
+Decision for TC-41 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-41: accepted (final action: update)
+
+TC-42 | Change a user's role | group: likely | action: update | automation: tests/e2e/team/test_roles.py
+Reason: Role change in Team settings now offers Viewer, including upgrading a Viewer to a Member; the test covers only Member to Admin.
+Ticket quote: or when changing a person's role in Team settings
+Step quote: Change a member's role from "Member" to "Admin".
+Decision for TC-42 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-42: accepted (final action: update)
+
+U1 | uncovered
+Ticket quote: Viewers can open projects and tasks but cannot edit them or post comments.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 3 rows to docs\evidence\stage6\run1\T08.csv
+Run log: docs\evidence\stage6\run1\T08.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 6.67 s

@@ -1,0 +1,23 @@
+Loaded T07.txt and 50 tests
+
+TC-13 | Notification preferences save correctly | group: likely | action: update | automation: tests/e2e/settings/test_notification_prefs.py
+Reason: Step turns on the 'daily digest' option, which settings now label as a weekly digest.
+Ticket quote: The notification settings now describe it as a weekly digest
+Step quote: Turn on "Send me a daily digest".
+Decision for TC-13 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-13: accepted (final action: update)
+
+TC-39 | Daily digest email | group: likely | action: update | automation: none
+Reason: Test verifies the daily digest sent at 8:00 AM next day; it must now check a weekly digest sent Monday at 9:00 AM.
+Ticket quote: The daily digest email is replaced by a weekly digest, sent every Monday at 9:00 AM.
+Step quote: Wait until 8:00 AM in the user's time zone the next day.
+Decision for TC-39 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-39: accepted (final action: update)
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 2 rows to docs\evidence\stage6\run2\T07.csv
+Run log: docs\evidence\stage6\run2\T07.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 6.63 s

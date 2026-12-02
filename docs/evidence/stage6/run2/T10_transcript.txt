@@ -1,0 +1,23 @@
+Loaded T10.txt and 50 tests
+
+TC-31 | Search tasks by keyword | group: likely | action: update | automation: tests/e2e/search/test_search.py
+Reason: Search test must now account for the new drop-down and for comment matches, so its steps and expected results change.
+Ticket quote: Search now looks inside task comments as well as tasks.
+Step quote: Verify every result contains "homepage" in the task title or description.
+Decision for TC-31 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-31: accepted (final action: update)
+
+TC-34 | Search with no results | group: likely | action: update | automation: tests/e2e/search/test_search.py
+Reason: No-results search must select a search scope; the message for comments or both may differ from the tasks-only text.
+Ticket quote: A new drop-down next to the search bar lets users choose what to search: Tasks, Comments, or Both.
+Step quote: Verify the message "No tasks match your search" is displayed.
+Decision for TC-34 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-34: accepted (final action: update)
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 2 rows to docs\evidence\stage6\run2\T10.csv
+Run log: docs\evidence\stage6\run2\T10.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 6.53 s

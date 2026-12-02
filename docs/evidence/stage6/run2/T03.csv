@@ -1,0 +1,2 @@
+﻿run_id,type,test_id,title,status,action,automation_file,reason,ticket_quote,step_quotes
+20261202-023121-e8111840,uncovered,,,accepted,,,,"A new ""Download report"" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer.",

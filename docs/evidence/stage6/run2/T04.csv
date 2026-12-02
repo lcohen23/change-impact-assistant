@@ -1,0 +1,6 @@
+﻿run_id,type,test_id,title,status,action,automation_file,reason,ticket_quote,step_quotes
+20261202-023128-ae0c925e,test,TC-01,Log in with valid credentials,accepted,update,tests/e2e/login/test_login.py,"The password ""Passw0rd!"" has 9 characters and one capital letter, so it fails the new standard and the user would be forced to reset at login.",Users whose current password does not meet the new standard must reset it the next time they log in.,"Enter the email ""member@example.com"" and the password ""Passw0rd!""."
+20261202-023128-ae0c925e,test,TC-11,Change password from Account settings,accepted,update,tests/e2e/settings/test_password_change.py,"The test uses a new password of at least 8 characters, but the new rules require 12 characters, a number, a special character and 2 capitals.",changing a password,Enter the current password and a new password of at least 8 characters.
+20261202-023128-ae0c925e,test,TC-41,Invite a new user to the team,accepted,update,tests/e2e/team/test_invites.py,"The invitee sets a password when joining from an invite, so the step must use a password meeting the new rules.",joining from an invite,"Open the invitation email, click ""Join team"", and set a password."
+20261202-023128-ae0c925e,uncovered,,,accepted,,,,new team sign-up,
+20261202-023128-ae0c925e,uncovered,,,accepted,,,,resetting a password,

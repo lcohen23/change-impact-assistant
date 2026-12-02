@@ -1,0 +1,16 @@
+Loaded T02.txt and 50 tests
+
+TC-14 | Settings page general check | group: likely | action: update | automation: none
+Reason: Step checks the settings page's general appearance and layout, which the margin, padding, emphasis and option moves change.
+Ticket quote: Adjusted margins and padding, made the more important settings easier to see
+Step quote: Check that everything on the page looks right.
+Decision for TC-14 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-14: accepted (final action: update)
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 1 rows to docs\evidence\stage6\run2\T02.csv
+Run log: docs\evidence\stage6\run2\T02.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 5.93 s

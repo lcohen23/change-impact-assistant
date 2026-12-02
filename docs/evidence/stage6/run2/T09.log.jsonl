@@ -1,0 +1,7 @@
+{"time": "2026-12-02T02:32:13-05:00", "run_id": "20261202-023213-fd001a9f", "event": "run_started", "model": "claude-sonnet-5-5", "prompt_version": "v1", "ticket_file": "data\\tickets\\T09.txt", "library_file": "data\\test_library.csv", "test_count": 50}
+{"time": "2026-12-02T02:32:16-05:00", "run_id": "20261202-023213-fd001a9f", "event": "ai_response", "status": "ok", "duration_s": 2.66}
+{"time": "2026-12-02T02:32:16-05:00", "run_id": "20261202-023213-fd001a9f", "event": "candidate", "test_id": "TC-48", "group": "likely", "action": "update"}
+{"time": "2026-12-02T02:32:16-05:00", "run_id": "20261202-023213-fd001a9f", "event": "decision", "item_id": "TC-48", "status": "accepted", "final_action": "update"}
+{"time": "2026-12-02T02:32:16-05:00", "run_id": "20261202-023213-fd001a9f", "event": "decision", "item_id": "U1", "status": "accepted", "final_action": ""}
+{"time": "2026-12-02T02:32:16-05:00", "run_id": "20261202-023213-fd001a9f", "event": "decision", "item_id": "U2", "status": "accepted", "final_action": ""}
+{"time": "2026-12-02T02:32:16-05:00", "run_id": "20261202-023213-fd001a9f", "event": "run_ended", "outcome": "exported", "counts": {"tests_suggested": 1, "uncovered_suggested": 2, "removed": 0, "duplicates": 0, "accepted": 3, "accepted_changed": 0, "rejected": 0, "added": 0, "exported_rows": 3}}

@@ -1,0 +1,2 @@
+﻿run_id,type,test_id,title,status,action,automation_file,reason,ticket_quote,step_quotes
+20261202-023115-67e69a49,test,TC-14,Settings page general check,accepted,update,none,"Step checks the settings page's general appearance and layout, which the margin, padding, emphasis and option moves change.","Adjusted margins and padding, made the more important settings easier to see",Check that everything on the page looks right.

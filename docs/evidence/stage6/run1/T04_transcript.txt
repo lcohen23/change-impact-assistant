@@ -1,0 +1,47 @@
+Loaded T04.txt and 50 tests
+
+TC-01 | Log in with valid credentials | group: likely | action: update | automation: tests/e2e/login/test_login.py
+Reason: The test logs in with a password that fails the new standard, so the user would be forced to reset it at login.
+Ticket quote: Users whose current password does not meet the new standard must reset it the next time they log in.
+Step quote: Enter the email "member@example.com" and the password "Passw0rd!".
+Decision for TC-01 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-01: accepted (final action: update)
+
+TC-11 | Change password from Account settings | group: likely | action: update | automation: tests/e2e/settings/test_password_change.py
+Reason: The test sets a new password of at least 8 characters; the new rules require 12 characters, a number, a special character and 2 capitals.
+Ticket quote: changing a password
+Step quote: Enter the current password and a new password of at least 8 characters.
+Decision for TC-11 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-11: accepted (final action: update)
+
+TC-41 | Invite a new user to the team | group: likely | action: update | automation: tests/e2e/team/test_invites.py
+Reason: The invite-join flow sets a password, which must now meet the stricter rules.
+Ticket quote: joining from an invite
+Step quote: Open the invitation email, click "Join team", and set a password.
+Decision for TC-41 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-41: accepted (final action: update)
+
+TC-04 | Remember me keeps the user logged in | group: possibly | action: update | automation: tests/e2e/login/test_remember_me.py
+Reason: The login uses existing valid credentials that may fail the new standard and trigger a forced reset.
+Ticket quote: Users whose current password does not meet the new standard must reset it the next time they log in.
+Step quote: Enter valid credentials and check the "Remember me" checkbox.
+Decision for TC-04 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-04: accepted (final action: update)
+
+U1 | uncovered
+Ticket quote: new team sign-up
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+U2 | uncovered
+Ticket quote: resetting a password
+Decision for U2 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U2: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 6 rows to docs\evidence\stage6\run1\T04.csv
+Run log: docs\evidence\stage6\run1\T04.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 13.54 s

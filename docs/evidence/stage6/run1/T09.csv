@@ -1,0 +1,4 @@
+﻿run_id,type,test_id,title,status,action,automation_file,reason,ticket_quote,step_quotes
+20261202-023049-43b95f4e,test,TC-48,Cancel a subscription,accepted,update,tests/e2e/billing/test_plans.py,Cancel flow now shows a reason window before cancellation completes; steps must handle the optional reason prompt and drop-down before confirming.,a window now asks why before the cancellation goes through,"Click ""Confirm cancellation""."
+20261202-023049-43b95f4e,uncovered,,,accepted,,,,"A drop-down lists these reasons: Missing features, No longer need the tool, Buggy, Too slow, and Other.",
+20261202-023049-43b95f4e,uncovered,,,accepted,,,,Choosing Other shows a text box where the user can type their own reason.,

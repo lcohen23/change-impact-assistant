@@ -1,0 +1,1896 @@
+{
+  "headline": "run1",
+  "tickets": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+  ],
+  "rounds": {
+    "run1": {
+      "runs": {
+        "T01": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 9,
+          "ai_status": "ok",
+          "duration_s": 6.76,
+          "first_prompt_s": 10.87,
+          "listed": {
+            "TC-01": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-04": {
+              "group": "likely",
+              "action": "retire"
+            },
+            "TC-11": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-41": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-08": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-15": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-43": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-03": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T02": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 1,
+          "ai_status": "ok",
+          "duration_s": 1.95,
+          "first_prompt_s": 6.22,
+          "listed": {
+            "TC-14": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T03": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 1,
+          "ai_status": "ok",
+          "duration_s": 1.81,
+          "first_prompt_s": 5.69,
+          "listed": {},
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": true,
+          "quote_failures": []
+        },
+        "T04": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 6,
+          "ai_status": "ok",
+          "duration_s": 9.82,
+          "first_prompt_s": 13.54,
+          "listed": {
+            "TC-01": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-11": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-41": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-04": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T05": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 5,
+          "ai_status": "ok",
+          "duration_s": 5.32,
+          "first_prompt_s": 9.02,
+          "listed": {
+            "TC-23": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-26": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-33": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T06": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 3,
+          "ai_status": "ok",
+          "duration_s": 3.31,
+          "first_prompt_s": 7.19,
+          "listed": {
+            "TC-20": {
+              "group": "likely",
+              "action": "retire"
+            },
+            "TC-44": {
+              "group": "likely",
+              "action": "retire"
+            },
+            "TC-18": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T07": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 2,
+          "ai_status": "ok",
+          "duration_s": 2.75,
+          "first_prompt_s": 6.42,
+          "listed": {
+            "TC-39": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-13": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T08": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 3,
+          "ai_status": "ok",
+          "duration_s": 2.9,
+          "first_prompt_s": 6.67,
+          "listed": {
+            "TC-41": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-42": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T09": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 3,
+          "ai_status": "ok",
+          "duration_s": 3.3,
+          "first_prompt_s": 7.23,
+          "listed": {
+            "TC-48": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T10": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 2,
+          "ai_status": "ok",
+          "duration_s": 2.97,
+          "first_prompt_s": 6.75,
+          "listed": {
+            "TC-31": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-34": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        }
+      },
+      "tests": {
+        "per_ticket": {
+          "T01": {
+            "key": 2,
+            "listed": 8,
+            "found": 2,
+            "found_ids": [
+              "TC-01",
+              "TC-04"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-03",
+              "TC-08",
+              "TC-11",
+              "TC-15",
+              "TC-41",
+              "TC-43"
+            ],
+            "group_match": 1,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 0.25,
+            "group_agreement": 0.5,
+            "action_agreement": 1.0
+          },
+          "T02": {
+            "key": 2,
+            "listed": 1,
+            "found": 1,
+            "found_ids": [
+              "TC-14"
+            ],
+            "missed_ids": [
+              "TC-39"
+            ],
+            "extra_ids": [],
+            "group_match": 1,
+            "action_match": 1,
+            "recall": 0.5,
+            "precision": 1.0,
+            "group_agreement": 1.0,
+            "action_agreement": 1.0
+          },
+          "T03": {
+            "key": 0,
+            "listed": 0,
+            "found": 0,
+            "found_ids": [],
+            "missed_ids": [],
+            "extra_ids": [],
+            "group_match": 0,
+            "action_match": 0,
+            "recall": null,
+            "precision": null,
+            "group_agreement": null,
+            "action_agreement": null
+          },
+          "T04": {
+            "key": 2,
+            "listed": 4,
+            "found": 2,
+            "found_ids": [
+              "TC-11",
+              "TC-41"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-01",
+              "TC-04"
+            ],
+            "group_match": 0,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 0.5,
+            "group_agreement": 0.0,
+            "action_agreement": 1.0
+          },
+          "T05": {
+            "key": 1,
+            "listed": 3,
+            "found": 1,
+            "found_ids": [
+              "TC-26"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-23",
+              "TC-33"
+            ],
+            "group_match": 1,
+            "action_match": 0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "group_agreement": 1.0,
+            "action_agreement": 0.0
+          },
+          "T06": {
+            "key": 2,
+            "listed": 3,
+            "found": 2,
+            "found_ids": [
+              "TC-20",
+              "TC-44"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-18"
+            ],
+            "group_match": 2,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "group_agreement": 1.0,
+            "action_agreement": 1.0
+          },
+          "T07": {
+            "key": 1,
+            "listed": 2,
+            "found": 1,
+            "found_ids": [
+              "TC-39"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-13"
+            ],
+            "group_match": 1,
+            "action_match": 0,
+            "recall": 1.0,
+            "precision": 0.5,
+            "group_agreement": 1.0,
+            "action_agreement": 0.0
+          },
+          "T08": {
+            "key": 1,
+            "listed": 2,
+            "found": 0,
+            "found_ids": [],
+            "missed_ids": [
+              "TC-22"
+            ],
+            "extra_ids": [
+              "TC-41",
+              "TC-42"
+            ],
+            "group_match": 0,
+            "action_match": 0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "group_agreement": null,
+            "action_agreement": null
+          },
+          "T09": {
+            "key": 1,
+            "listed": 1,
+            "found": 1,
+            "found_ids": [
+              "TC-48"
+            ],
+            "missed_ids": [],
+            "extra_ids": [],
+            "group_match": 0,
+            "action_match": 1,
+            "recall": 1.0,
+            "precision": 1.0,
+            "group_agreement": 0.0,
+            "action_agreement": 1.0
+          },
+          "T10": {
+            "key": 2,
+            "listed": 2,
+            "found": 2,
+            "found_ids": [
+              "TC-31",
+              "TC-34"
+            ],
+            "missed_ids": [],
+            "extra_ids": [],
+            "group_match": 0,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 1.0,
+            "group_agreement": 0.0,
+            "action_agreement": 1.0
+          }
+        },
+        "pooled": {
+          "key": 14,
+          "listed": 26,
+          "found": 12,
+          "group_match": 6,
+          "action_match": 10,
+          "recall": 0.8571428571428571,
+          "precision": 0.46153846153846156,
+          "group_agreement": 0.5,
+          "action_agreement": 0.8333333333333334
+        }
+      },
+      "uncovered": {
+        "items": [
+          {
+            "item_id": "T01-U1",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U2",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U3",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U4",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U5",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up."
+          },
+          {
+            "item_id": "T01-U6",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up."
+          },
+          {
+            "item_id": "T01-U7",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up."
+          },
+          {
+            "item_id": "T01-U8",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U9",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U10",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U11",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T02-U1",
+            "ticket": "T02",
+            "hidden": true,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T02-U2",
+            "ticket": "T02",
+            "hidden": true,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T03-U1",
+            "ticket": "T03",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T03-U2",
+            "ticket": "T03",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A new \"Download report\" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer."
+          },
+          {
+            "item_id": "T03-U3",
+            "ticket": "T03",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A new \"Download report\" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer."
+          },
+          {
+            "item_id": "T04-U1",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U2",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U3",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U4",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U5",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U6",
+            "ticket": "T04",
+            "hidden": false,
+            "match": "contained",
+            "quote": "new team sign-up"
+          },
+          {
+            "item_id": "T04-U7",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U1",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U2",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U3",
+            "ticket": "T05",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Tasks that pass their due date without being completed now show an \"Overdue\" label on the task card."
+          },
+          {
+            "item_id": "T05-U4",
+            "ticket": "T05",
+            "hidden": false,
+            "match": "contains",
+            "quote": "\"Overdue\" is also a new option in the search filters, so users can list only overdue tasks."
+          },
+          {
+            "item_id": "T05-U5",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U6",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U7",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T06-U1",
+            "ticket": "T06",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T06-U2",
+            "ticket": "T06",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T06-U3",
+            "ticket": "T06",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T07-U1",
+            "ticket": "T07",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T07-U2",
+            "ticket": "T07",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T08-U1",
+            "ticket": "T08",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T08-U2",
+            "ticket": "T08",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Viewers can open projects and tasks but cannot edit them or post comments."
+          },
+          {
+            "item_id": "T08-U3",
+            "ticket": "T08",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T08-U4",
+            "ticket": "T08",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T09-U1",
+            "ticket": "T09",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T09-U2",
+            "ticket": "T09",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T09-U3",
+            "ticket": "T09",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A drop-down lists these reasons: Missing features, No longer need the tool, Buggy, Too slow, and Other."
+          },
+          {
+            "item_id": "T09-U4",
+            "ticket": "T09",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Choosing Other shows a text box where the user can type their own reason."
+          },
+          {
+            "item_id": "T10-U1",
+            "ticket": "T10",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T10-U2",
+            "ticket": "T10",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          }
+        ],
+        "found": 11,
+        "total": 45,
+        "rate": 0.24444444444444444,
+        "found_visible": 11,
+        "visible": 43,
+        "rate_visible": 0.2558139534883721,
+        "tool_items": 9,
+        "unmatched_tool_items": []
+      },
+      "quotes": {
+        "checked": 61,
+        "passed": 61,
+        "rate": 1.0
+      },
+      "reasons": {
+        "count": 26,
+        "over_limit": 1,
+        "over_limit_items": [
+          {
+            "ticket": "T05",
+            "test_id": "TC-26",
+            "words": 30
+          }
+        ],
+        "max_words": 30
+      },
+      "timing": {
+        "duration_s": {
+          "max": 9.82,
+          "median": 3.135
+        },
+        "first_prompt_s": {
+          "max": 13.54,
+          "median": 6.970000000000001
+        }
+      }
+    },
+    "run2": {
+      "runs": {
+        "T01": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 10,
+          "ai_status": "ok",
+          "duration_s": 6.2,
+          "first_prompt_s": 9.87,
+          "listed": {
+            "TC-01": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-04": {
+              "group": "likely",
+              "action": "retire"
+            },
+            "TC-11": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-41": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-43": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-15": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-02": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-08": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T02": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 1,
+          "ai_status": "ok",
+          "duration_s": 2.13,
+          "first_prompt_s": 5.93,
+          "listed": {
+            "TC-14": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T03": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 1,
+          "ai_status": "ok",
+          "duration_s": 1.84,
+          "first_prompt_s": 5.54,
+          "listed": {},
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": true,
+          "quote_failures": []
+        },
+        "T04": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 5,
+          "ai_status": "ok",
+          "duration_s": 8.65,
+          "first_prompt_s": 12.82,
+          "listed": {
+            "TC-01": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-11": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-41": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T05": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 5,
+          "ai_status": "ok",
+          "duration_s": 3.85,
+          "first_prompt_s": 8.03,
+          "listed": {
+            "TC-23": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-26": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-33": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T06": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 4,
+          "ai_status": "ok",
+          "duration_s": 3.99,
+          "first_prompt_s": 8.27,
+          "listed": {
+            "TC-20": {
+              "group": "likely",
+              "action": "retire"
+            },
+            "TC-44": {
+              "group": "likely",
+              "action": "retire"
+            },
+            "TC-18": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-15": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T07": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 2,
+          "ai_status": "ok",
+          "duration_s": 2.84,
+          "first_prompt_s": 6.63,
+          "listed": {
+            "TC-39": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-13": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T08": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 5,
+          "ai_status": "ok",
+          "duration_s": 4.32,
+          "first_prompt_s": 8.05,
+          "listed": {
+            "TC-41": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-42": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-30": {
+              "group": "possibly",
+              "action": "update"
+            },
+            "TC-24": {
+              "group": "possibly",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T09": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 3,
+          "ai_status": "ok",
+          "duration_s": 2.66,
+          "first_prompt_s": 6.47,
+          "listed": {
+            "TC-48": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        },
+        "T10": {
+          "exit_code": 0,
+          "exported": true,
+          "export_rows": 2,
+          "ai_status": "ok",
+          "duration_s": 3.01,
+          "first_prompt_s": 6.53,
+          "listed": {
+            "TC-31": {
+              "group": "likely",
+              "action": "update"
+            },
+            "TC-34": {
+              "group": "likely",
+              "action": "update"
+            }
+          },
+          "removed": [],
+          "duplicates": [],
+          "no_affected_tests_shown": false,
+          "quote_failures": []
+        }
+      },
+      "tests": {
+        "per_ticket": {
+          "T01": {
+            "key": 2,
+            "listed": 8,
+            "found": 2,
+            "found_ids": [
+              "TC-01",
+              "TC-04"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-02",
+              "TC-08",
+              "TC-11",
+              "TC-15",
+              "TC-41",
+              "TC-43"
+            ],
+            "group_match": 1,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 0.25,
+            "group_agreement": 0.5,
+            "action_agreement": 1.0
+          },
+          "T02": {
+            "key": 2,
+            "listed": 1,
+            "found": 1,
+            "found_ids": [
+              "TC-14"
+            ],
+            "missed_ids": [
+              "TC-39"
+            ],
+            "extra_ids": [],
+            "group_match": 1,
+            "action_match": 1,
+            "recall": 0.5,
+            "precision": 1.0,
+            "group_agreement": 1.0,
+            "action_agreement": 1.0
+          },
+          "T03": {
+            "key": 0,
+            "listed": 0,
+            "found": 0,
+            "found_ids": [],
+            "missed_ids": [],
+            "extra_ids": [],
+            "group_match": 0,
+            "action_match": 0,
+            "recall": null,
+            "precision": null,
+            "group_agreement": null,
+            "action_agreement": null
+          },
+          "T04": {
+            "key": 2,
+            "listed": 3,
+            "found": 2,
+            "found_ids": [
+              "TC-11",
+              "TC-41"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-01"
+            ],
+            "group_match": 0,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 0.6666666666666666,
+            "group_agreement": 0.0,
+            "action_agreement": 1.0
+          },
+          "T05": {
+            "key": 1,
+            "listed": 3,
+            "found": 1,
+            "found_ids": [
+              "TC-26"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-23",
+              "TC-33"
+            ],
+            "group_match": 1,
+            "action_match": 0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333,
+            "group_agreement": 1.0,
+            "action_agreement": 0.0
+          },
+          "T06": {
+            "key": 2,
+            "listed": 4,
+            "found": 2,
+            "found_ids": [
+              "TC-20",
+              "TC-44"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-15",
+              "TC-18"
+            ],
+            "group_match": 2,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 0.5,
+            "group_agreement": 1.0,
+            "action_agreement": 1.0
+          },
+          "T07": {
+            "key": 1,
+            "listed": 2,
+            "found": 1,
+            "found_ids": [
+              "TC-39"
+            ],
+            "missed_ids": [],
+            "extra_ids": [
+              "TC-13"
+            ],
+            "group_match": 1,
+            "action_match": 0,
+            "recall": 1.0,
+            "precision": 0.5,
+            "group_agreement": 1.0,
+            "action_agreement": 0.0
+          },
+          "T08": {
+            "key": 1,
+            "listed": 4,
+            "found": 0,
+            "found_ids": [],
+            "missed_ids": [
+              "TC-22"
+            ],
+            "extra_ids": [
+              "TC-24",
+              "TC-30",
+              "TC-41",
+              "TC-42"
+            ],
+            "group_match": 0,
+            "action_match": 0,
+            "recall": 0.0,
+            "precision": 0.0,
+            "group_agreement": null,
+            "action_agreement": null
+          },
+          "T09": {
+            "key": 1,
+            "listed": 1,
+            "found": 1,
+            "found_ids": [
+              "TC-48"
+            ],
+            "missed_ids": [],
+            "extra_ids": [],
+            "group_match": 0,
+            "action_match": 1,
+            "recall": 1.0,
+            "precision": 1.0,
+            "group_agreement": 0.0,
+            "action_agreement": 1.0
+          },
+          "T10": {
+            "key": 2,
+            "listed": 2,
+            "found": 2,
+            "found_ids": [
+              "TC-31",
+              "TC-34"
+            ],
+            "missed_ids": [],
+            "extra_ids": [],
+            "group_match": 0,
+            "action_match": 2,
+            "recall": 1.0,
+            "precision": 1.0,
+            "group_agreement": 0.0,
+            "action_agreement": 1.0
+          }
+        },
+        "pooled": {
+          "key": 14,
+          "listed": 28,
+          "found": 12,
+          "group_match": 6,
+          "action_match": 10,
+          "recall": 0.8571428571428571,
+          "precision": 0.42857142857142855,
+          "group_agreement": 0.5,
+          "action_agreement": 0.8333333333333334
+        }
+      },
+      "uncovered": {
+        "items": [
+          {
+            "item_id": "T01-U1",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U2",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U3",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U4",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U5",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up."
+          },
+          {
+            "item_id": "T01-U6",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up."
+          },
+          {
+            "item_id": "T01-U7",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up."
+          },
+          {
+            "item_id": "T01-U8",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U9",
+            "ticket": "T01",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A setup window walks the user through choosing SMS or an authenticator app."
+          },
+          {
+            "item_id": "T01-U10",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T01-U11",
+            "ticket": "T01",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T02-U1",
+            "ticket": "T02",
+            "hidden": true,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T02-U2",
+            "ticket": "T02",
+            "hidden": true,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T03-U1",
+            "ticket": "T03",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T03-U2",
+            "ticket": "T03",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A new \"Download report\" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer."
+          },
+          {
+            "item_id": "T03-U3",
+            "ticket": "T03",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A new \"Download report\" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer."
+          },
+          {
+            "item_id": "T04-U1",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U2",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U3",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U4",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U5",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T04-U6",
+            "ticket": "T04",
+            "hidden": false,
+            "match": "contained",
+            "quote": "new team sign-up"
+          },
+          {
+            "item_id": "T04-U7",
+            "ticket": "T04",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U1",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U2",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U3",
+            "ticket": "T05",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Tasks that pass their due date without being completed now show an \"Overdue\" label on the task card."
+          },
+          {
+            "item_id": "T05-U4",
+            "ticket": "T05",
+            "hidden": false,
+            "match": "contains",
+            "quote": "\"Overdue\" is also a new option in the search filters, so users can list only overdue tasks."
+          },
+          {
+            "item_id": "T05-U5",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U6",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T05-U7",
+            "ticket": "T05",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T06-U1",
+            "ticket": "T06",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T06-U2",
+            "ticket": "T06",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T06-U3",
+            "ticket": "T06",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T07-U1",
+            "ticket": "T07",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T07-U2",
+            "ticket": "T07",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T08-U1",
+            "ticket": "T08",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T08-U2",
+            "ticket": "T08",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Viewers can open projects and tasks but cannot edit them or post comments."
+          },
+          {
+            "item_id": "T08-U3",
+            "ticket": "T08",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T08-U4",
+            "ticket": "T08",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T09-U1",
+            "ticket": "T09",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T09-U2",
+            "ticket": "T09",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T09-U3",
+            "ticket": "T09",
+            "hidden": false,
+            "match": "contains",
+            "quote": "A drop-down lists these reasons: Missing features, No longer need the tool, Buggy, Too slow, and Other."
+          },
+          {
+            "item_id": "T09-U4",
+            "ticket": "T09",
+            "hidden": false,
+            "match": "contains",
+            "quote": "Choosing Other shows a text box where the user can type their own reason."
+          },
+          {
+            "item_id": "T10-U1",
+            "ticket": "T10",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          },
+          {
+            "item_id": "T10-U2",
+            "ticket": "T10",
+            "hidden": false,
+            "match": null,
+            "quote": null
+          }
+        ],
+        "found": 12,
+        "total": 45,
+        "rate": 0.26666666666666666,
+        "found_visible": 12,
+        "visible": 43,
+        "rate_visible": 0.27906976744186046,
+        "tool_items": 10,
+        "unmatched_tool_items": []
+      },
+      "quotes": {
+        "checked": 66,
+        "passed": 66,
+        "rate": 1.0
+      },
+      "reasons": {
+        "count": 28,
+        "over_limit": 2,
+        "over_limit_items": [
+          {
+            "ticket": "T04",
+            "test_id": "TC-01",
+            "words": 26
+          },
+          {
+            "ticket": "T04",
+            "test_id": "TC-11",
+            "words": 26
+          }
+        ],
+        "max_words": 26
+      },
+      "timing": {
+        "duration_s": {
+          "max": 8.65,
+          "median": 3.4299999999999997
+        },
+        "first_prompt_s": {
+          "max": 12.82,
+          "median": 7.33
+        }
+      }
+    }
+  },
+  "repeatability": {
+    "T01": {
+      "run1": [
+        "TC-01",
+        "TC-03",
+        "TC-04",
+        "TC-08",
+        "TC-11",
+        "TC-15",
+        "TC-41",
+        "TC-43"
+      ],
+      "run2": [
+        "TC-01",
+        "TC-02",
+        "TC-04",
+        "TC-08",
+        "TC-11",
+        "TC-15",
+        "TC-41",
+        "TC-43"
+      ],
+      "differ": 2,
+      "changed_group_or_action": []
+    },
+    "T02": {
+      "run1": [
+        "TC-14"
+      ],
+      "run2": [
+        "TC-14"
+      ],
+      "differ": 0,
+      "changed_group_or_action": []
+    },
+    "T03": {
+      "run1": [],
+      "run2": [],
+      "differ": 0,
+      "changed_group_or_action": []
+    },
+    "T04": {
+      "run1": [
+        "TC-01",
+        "TC-04",
+        "TC-11",
+        "TC-41"
+      ],
+      "run2": [
+        "TC-01",
+        "TC-11",
+        "TC-41"
+      ],
+      "differ": 1,
+      "changed_group_or_action": []
+    },
+    "T05": {
+      "run1": [
+        "TC-23",
+        "TC-26",
+        "TC-33"
+      ],
+      "run2": [
+        "TC-23",
+        "TC-26",
+        "TC-33"
+      ],
+      "differ": 0,
+      "changed_group_or_action": []
+    },
+    "T06": {
+      "run1": [
+        "TC-18",
+        "TC-20",
+        "TC-44"
+      ],
+      "run2": [
+        "TC-15",
+        "TC-18",
+        "TC-20",
+        "TC-44"
+      ],
+      "differ": 1,
+      "changed_group_or_action": [
+        "TC-18"
+      ]
+    },
+    "T07": {
+      "run1": [
+        "TC-13",
+        "TC-39"
+      ],
+      "run2": [
+        "TC-13",
+        "TC-39"
+      ],
+      "differ": 0,
+      "changed_group_or_action": []
+    },
+    "T08": {
+      "run1": [
+        "TC-41",
+        "TC-42"
+      ],
+      "run2": [
+        "TC-24",
+        "TC-30",
+        "TC-41",
+        "TC-42"
+      ],
+      "differ": 2,
+      "changed_group_or_action": []
+    },
+    "T09": {
+      "run1": [
+        "TC-48"
+      ],
+      "run2": [
+        "TC-48"
+      ],
+      "differ": 0,
+      "changed_group_or_action": []
+    },
+    "T10": {
+      "run1": [
+        "TC-31",
+        "TC-34"
+      ],
+      "run2": [
+        "TC-31",
+        "TC-34"
+      ],
+      "differ": 0,
+      "changed_group_or_action": []
+    }
+  },
+  "s4": {
+    "ran": true,
+    "exit_code": 2,
+    "exported": false,
+    "ai_status": "error",
+    "outcome": "failed",
+    "events": [
+      "run_started",
+      "ai_response",
+      "run_ended"
+    ],
+    "as_expected": true
+  },
+  "s1": {
+    "round": "run1",
+    "ticket": "T01",
+    "exit_code": 0,
+    "exported": true,
+    "listed": [
+      {
+        "test_id": "TC-01",
+        "group": "likely",
+        "action": "update"
+      },
+      {
+        "test_id": "TC-04",
+        "group": "likely",
+        "action": "retire"
+      },
+      {
+        "test_id": "TC-11",
+        "group": "likely",
+        "action": "update"
+      },
+      {
+        "test_id": "TC-41",
+        "group": "likely",
+        "action": "update"
+      },
+      {
+        "test_id": "TC-03",
+        "group": "possibly",
+        "action": "update"
+      },
+      {
+        "test_id": "TC-08",
+        "group": "possibly",
+        "action": "update"
+      },
+      {
+        "test_id": "TC-15",
+        "group": "possibly",
+        "action": "update"
+      },
+      {
+        "test_id": "TC-43",
+        "group": "possibly",
+        "action": "update"
+      }
+    ],
+    "remember_me": [
+      {
+        "test_id": "TC-04",
+        "title": "Remember me keeps the user logged in",
+        "listed": true,
+        "action": "retire"
+      }
+    ],
+    "remember_me_retire": true,
+    "choice_sentences": [
+      {
+        "sentence": "Users choose one of two methods: a code sent by SMS, or a code from an authenticator app.",
+        "match": null,
+        "quote_words": null
+      },
+      {
+        "sentence": "A setup window walks the user through choosing SMS or an authenticator app.",
+        "match": null,
+        "quote_words": null
+      }
+    ],
+    "choice_uncovered": false
+  },
+  "scoring_notes": {
+    "shared_words_only": {
+      "run1": [],
+      "run2": []
+    },
+    "contained_only": [
+      {
+        "item_id": "T04-U6",
+        "hidden": false,
+        "quotes": [
+          "new team sign-up",
+          "resetting a password"
+        ]
+      }
+    ],
+    "headline_without_contained_only": {
+      "found": 10,
+      "total": 45,
+      "found_visible": 10,
+      "visible": 43
+    },
+    "multi_item_quotes": [
+      {
+        "ticket": "T01",
+        "quote_words": 37,
+        "item_ids": [
+          "T01-U5",
+          "T01-U6",
+          "T01-U7"
+        ]
+      },
+      {
+        "ticket": "T03",
+        "quote_words": 31,
+        "item_ids": [
+          "T03-U2",
+          "T03-U3"
+        ]
+      }
+    ],
+    "time_outside_ai_s": {
+      "min": 3.52,
+      "max": 4.28
+    }
+  }
+}

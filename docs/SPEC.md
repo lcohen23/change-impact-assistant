@@ -188,3 +188,5 @@ Agreed at the Stage 1 review (2026-11-29).
 - **Section 9, `<invalid id>`:** an unknown test ID comes from the AI and may be free text, so only values shaped like an ID reach the log (agreed at the Stage 2 review).
 - **Section 9, missing key as `input_error`:** the event list has no credential event, and Section 1 already puts credential errors under exit 1 (agreed at the Stage 3 review).
 - **Section 9, cut-off or refused answer as `error`:** the cause is the stop reason, not the schema, so reporting it as `schema_error` would name the wrong cause (agreed at the Stage 3 review).
+- **Section 10, Stage 6 runs accept every item by script:** each validation run answers accept at every review item and finish at the last prompt, so the export holds every item that passed the quote check and can be scored; the human review part of the scenarios is shown in the demo instead (set for Stage 6).
+- **Section 10, S4 uses a real invalid key:** S4 runs T01 once with `IMPACT_API_KEY` set to a value that is not a key, so the real API refuses it with HTTP 401 and the real error path is shown (exit 2, `ai_response` error, no export) at no cost (set for Stage 6).

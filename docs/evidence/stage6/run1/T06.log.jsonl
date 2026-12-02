@@ -1,0 +1,9 @@
+{"time": "2026-12-02T02:30:28-05:00", "run_id": "20261202-023028-62de4818", "event": "run_started", "model": "claude-sonnet-5-5", "prompt_version": "v1", "ticket_file": "data\\tickets\\T06.txt", "library_file": "data\\test_library.csv", "test_count": 50}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "ai_response", "status": "ok", "duration_s": 3.31}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "candidate", "test_id": "TC-20", "group": "likely", "action": "retire"}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "candidate", "test_id": "TC-44", "group": "likely", "action": "retire"}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "candidate", "test_id": "TC-18", "group": "possibly", "action": "update"}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "decision", "item_id": "TC-20", "status": "accepted", "final_action": "retire"}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "decision", "item_id": "TC-44", "status": "accepted", "final_action": "retire"}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "decision", "item_id": "TC-18", "status": "accepted", "final_action": "update"}
+{"time": "2026-12-02T02:30:31-05:00", "run_id": "20261202-023028-62de4818", "event": "run_ended", "outcome": "exported", "counts": {"tests_suggested": 3, "uncovered_suggested": 0, "removed": 0, "duplicates": 0, "accepted": 3, "accepted_changed": 0, "rejected": 0, "added": 0, "exported_rows": 3}}

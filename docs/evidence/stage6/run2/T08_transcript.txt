@@ -1,0 +1,42 @@
+Loaded T08.txt and 50 tests
+
+TC-41 | Invite a new user to the team | group: likely | action: update | automation: tests/e2e/team/test_invites.py
+Reason: Invite flow now offers a Viewer role; the test only selects Member, so steps should cover choosing Viewer and the resulting access.
+Ticket quote: Admins choose the role when inviting someone to the team
+Step quote: Enter the email "newuser@example.com" and select the role "Member".
+Decision for TC-41 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-41: accepted (final action: update)
+
+TC-42 | Change a user's role | group: likely | action: update | automation: tests/e2e/team/test_roles.py
+Reason: Role change in Team settings now includes Viewer, such as upgrading a Viewer to a Member; test covers only Member to Admin.
+Ticket quote: changing a person's role in Team settings
+Step quote: Change a member's role from "Member" to "Admin".
+Decision for TC-42 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-42: accepted (final action: update)
+
+TC-24 | Edit a task title and description | group: possibly | action: update | automation: tests/e2e/tasks/test_task_crud.py
+Reason: Viewers cannot edit tasks, so this edit test depends on the user's role being able to edit.
+Ticket quote: Viewers can open projects and tasks but cannot edit them or post comments.
+Step quote: Open the task and change the title and description.
+Decision for TC-24 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-24: accepted (final action: update)
+
+TC-30 | Comment on a task | group: possibly | action: update | automation: tests/e2e/tasks/test_comments.py
+Reason: Viewers cannot post comments, so the comment test depends on role permissions and may need to state the user's role.
+Ticket quote: Viewers can open projects and tasks but cannot edit them or post comments.
+Step quote: Type a comment and click "Post".
+Decision for TC-30 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-30: accepted (final action: update)
+
+U1 | uncovered
+Ticket quote: Viewers can open projects and tasks but cannot edit them or post comments.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 5 rows to docs\evidence\stage6\run2\T08.csv
+Run log: docs\evidence\stage6\run2\T08.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 8.05 s

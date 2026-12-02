@@ -1,0 +1,70 @@
+Loaded T01.txt and 50 tests
+
+TC-01 | Log in with valid credentials | group: likely | action: update | automation: tests/e2e/login/test_login.py
+Reason: Login now requires a 2FA code after the password before the dashboard appears; steps must add the 2FA entry.
+Ticket quote: After entering their password, users enter a 2FA code.
+Step quote: Click "Log in".
+Decision for TC-01 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-01: accepted (final action: update)
+
+TC-04 | Remember me keeps the user logged in | group: likely | action: retire | automation: tests/e2e/login/test_remember_me.py
+Reason: The Remember me checkbox has been removed, so this test no longer makes sense.
+Ticket quote: The "Remember me" checkbox on the login page has been removed.
+Step quote: Enter valid credentials and check the "Remember me" checkbox.
+Decision for TC-04 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-04: accepted (final action: retire)
+
+TC-11 | Change password from Account settings | group: likely | action: update | automation: tests/e2e/settings/test_password_change.py
+Reason: Logging in with the new password now requires a 2FA code, so the login step and expected result must change.
+Ticket quote: After entering their password, users enter a 2FA code.
+Step quote: Log out and log in with the new password.
+Decision for TC-11 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-11: accepted (final action: update)
+
+TC-41 | Invite a new user to the team | group: likely | action: update | automation: tests/e2e/team/test_invites.py
+Reason: Joining from an email invite now includes a 2FA setup window during account creation.
+Ticket quote: This applies to people creating a new team on the sign-up page and to people joining a team from an email invite.
+Step quote: Open the invitation email, click "Join team", and set a password.
+Decision for TC-41 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-41: accepted (final action: update)
+
+TC-03 | Account locks after five failed login attempts | group: possibly | action: update | automation: tests/e2e/login/test_lockout.py
+Reason: Entering the correct password after lockout now leads to a 2FA prompt; the still-cannot-log-in check depends on login flow.
+Ticket quote: After entering their password, users enter a 2FA code.
+Step quote: Enter the correct password.
+Decision for TC-03 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-03: accepted (final action: update)
+
+TC-08 | Session times out after 30 minutes of inactivity | group: possibly | action: update | automation: none
+Reason: After session timeout the user logs in again, which now involves 2FA; the code is only asked once per session.
+Ticket quote: The code is not asked for again until the session ends.
+Step quote: Verify the user is sent to the login page with the message "Your session has expired".
+Decision for TC-08 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-08: accepted (final action: update)
+
+TC-15 | Delete account | group: possibly | action: update | automation: tests/e2e/settings/test_delete_account.py
+Reason: Login attempt with deleted credentials happens at the login page, where the 2FA step now applies; failure point may change.
+Ticket quote: After entering their password, users enter a 2FA code.
+Step quote: Try to log in with the same credentials and verify the login fails.
+Decision for TC-15 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-15: accepted (final action: update)
+
+TC-43 | Remove a user from the team | group: possibly | action: update | automation: tests/e2e/team/test_roles.py
+Reason: Removed member's login attempt now passes through 2FA flow; where the access message appears may change.
+Ticket quote: After entering their password, users enter a 2FA code.
+Step quote: Try to log in as the removed member and verify the message "You no longer have access to this team" is displayed.
+Decision for TC-43 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-43: accepted (final action: update)
+
+U1 | uncovered
+Ticket quote: Existing users who have not set up 2FA are prompted to set it up when they log in. They have 14 days to do so. After 14 days, they cannot use TaskTrail until 2FA is set up.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 9 rows to docs\evidence\stage6\run1\T01.csv
+Run log: docs\evidence\stage6\run1\T01.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 10.87 s

@@ -1,0 +1,3 @@
+{"time": "2026-12-02T02:32:37-05:00", "run_id": "20261202-023237-e9c3a920", "event": "run_started", "model": "claude-sonnet-5-5", "prompt_version": "v1", "ticket_file": "data\\tickets\\T01.txt", "library_file": "data\\test_library.csv", "test_count": 50}
+{"time": "2026-12-02T02:32:38-05:00", "run_id": "20261202-023237-e9c3a920", "event": "ai_response", "status": "error", "duration_s": 0.21}
+{"time": "2026-12-02T02:32:38-05:00", "run_id": "20261202-023237-e9c3a920", "event": "run_ended", "outcome": "failed", "counts": {"tests_suggested": 0, "uncovered_suggested": 0, "removed": 0, "duplicates": 0, "accepted": 0, "accepted_changed": 0, "rejected": 0, "added": 0, "exported_rows": 0}}

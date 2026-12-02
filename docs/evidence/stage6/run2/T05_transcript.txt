@@ -1,0 +1,40 @@
+Loaded T05.txt and 50 tests
+
+TC-23 | Create a task | group: likely | action: update | automation: tests/e2e/tasks/test_task_crud.py
+Reason: Task creation now requires a due date; the test saves a task with only a title, so Save would stay disabled.
+Ticket quote: The due date field is now required when creating a task, and the Create task button stays disabled until a date is entered.
+Step quote: Enter the title "Draft homepage copy" and click "Save".
+Decision for TC-23 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-23: accepted (final action: update)
+
+TC-26 | Set a due date on a task | group: likely | action: update | automation: tests/e2e/tasks/test_due_dates.py
+Reason: Due date handling changes: it is required on creation, and overdue tasks show a label. Clearing the date and expecting no date needs revisiting.
+Ticket quote: Existing tasks with no due date are left as they are.
+Step quote: Clear the due date and verify the task card shows no date.
+Decision for TC-26 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-26: accepted (final action: update)
+
+TC-33 | Filter tasks by status | group: possibly | action: update | automation: tests/e2e/search/test_filters.py
+Reason: Filter menu gains an Overdue option; the status filter test depends on the filter options and may need adjusting.
+Ticket quote: "Overdue" is also a new option in the search filters, so users can list only overdue tasks.
+Step quote: Open the filter menu and select "Done".
+Decision for TC-33 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-33: accepted (final action: update)
+
+U1 | uncovered
+Ticket quote: Tasks that pass their due date without being completed now show an "Overdue" label on the task card.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+U2 | uncovered
+Ticket quote: "Overdue" is also a new option in the search filters, so users can list only overdue tasks.
+Decision for U2 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U2: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 5 rows to docs\evidence\stage6\run2\T05.csv
+Run log: docs\evidence\stage6\run2\T05.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 8.03 s

@@ -1,0 +1,16 @@
+Loaded T03.txt and 50 tests
+
+No affected tests found
+
+U1 | uncovered
+Ticket quote: A new "Download report" button appears at the bottom of each team progress report. Clicking it saves a PDF with a statistical summary of the team's progress to the user's computer.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 1 rows to docs\evidence\stage6\run1\T03.csv
+Run log: docs\evidence\stage6\run1\T03.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 5.69 s

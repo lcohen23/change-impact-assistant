@@ -1,0 +1,5 @@
+AI service error: HTTP 401: Invalid bearer token
+Loaded T01.txt and 50 tests
+
+--- exit code: 2
+--- time to first review prompt: none (no review prompt appeared)

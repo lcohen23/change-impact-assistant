@@ -1,0 +1,26 @@
+Loaded T09.txt and 50 tests
+
+TC-48 | Cancel a subscription | group: likely | action: update | automation: tests/e2e/billing/test_plans.py
+Reason: Cancel flow now shows a reason window before cancellation completes; steps must handle the optional reason prompt and drop-down before confirming.
+Ticket quote: a window now asks why before the cancellation goes through
+Step quote: Click "Confirm cancellation".
+Decision for TC-48 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: accept
+TC-48: accepted (final action: update)
+
+U1 | uncovered
+Ticket quote: A drop-down lists these reasons: Missing features, No longer need the tool, Buggy, Too slow, and Other.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+U2 | uncovered
+Ticket quote: Choosing Other shows a text box where the user can type their own reason.
+Decision for U2 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U2: accepted
+
+Removed by the evidence check: none
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 3 rows to docs\evidence\stage6\run1\T09.csv
+Run log: docs\evidence\stage6\run1\T09.log.jsonl
+
+--- exit code: 0
+--- time to first review prompt: 7.23 s
