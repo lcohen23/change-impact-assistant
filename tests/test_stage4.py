@@ -439,7 +439,8 @@ def test_quit_at_any_prompt_exits_3_without_export(capsys, tmp_path, monkeypatch
     assert "Review stopped (quit): nothing exported." in stdout
     assert sum(event["event"] == "decision" for event in log) == decisions
     assert not any(event["event"] == "added" for event in log)
-    assert (log[-1]["event"], log[-1]["outcome"], log[-1]["counts"]) == ("run_ended", "quit", {})
+    assert (log[-1]["event"], log[-1]["outcome"]) == ("run_ended", "quit")
+    assert log[-1]["counts"]["accepted"] == decisions  # every decision typed here is accept
     assert [path.name for path in tmp_path.iterdir()] == ["t.log.jsonl"]  # no export
 
 
@@ -492,7 +493,7 @@ def test_ctrl_c_at_any_point_quits(capsys, tmp_path, monkeypatch, fake_ai, point
     else:
         log = read_log(log_path_for(out))
         assert [event["event"] for event in log] == logged_before + ["run_ended"]
-        assert (log[-1]["outcome"], log[-1]["counts"]) == ("quit", {})
+        assert log[-1]["outcome"] == "quit"
 
 
 # --- Output encoding (through main) ----------------------------------------------------------------
@@ -528,30 +529,29 @@ def test_redirected_output_is_utf8_and_cannot_crash(tmp_path, monkeypatch, fake_
 # --- Wiring: the end of review (through main) -------------------------------------------------------
 
 
-def test_every_item_decided_reaches_the_stage5_stop(capsys, tmp_path, monkeypatch, fake_ai):
-    """SPEC 7: when every item has a decision the run goes on to export. Until Stage 5 that is a stop:
-    "Export is not built yet", run_ended outcome failed, exit 2, no export."""
+def test_every_item_decided_goes_on_to_export(capsys, tmp_path, monkeypatch, fake_ai):
+    """SPEC 7, SPEC 8: when every item has a decision the run goes on to export (C6): exit 0,
+    run_ended outcome exported."""
     fake_ai.reply_text = VALID
-    code, _, stderr, log = run(capsys, tmp_path, monkeypatch, "accept", "change", "reject", "finish")
+    code, stdout, _, log = run(capsys, tmp_path, monkeypatch, "accept", "change", "reject", "finish")
 
-    assert code == cli.EXIT_AI_ERROR  # Stage 5 replaces this stop with the export
-    assert "Export is not built yet" in stderr
+    assert code == cli.EXIT_EXPORTED
+    assert f"Exported 2 rows to {tmp_path / 't.csv'}" in stdout
     assert [event["event"] for event in log] == [
         "run_started", "ai_response", "candidate", "candidate", "decision", "decision", "decision", "run_ended",
     ]
-    assert log[-1]["outcome"] == "failed"
-    assert [path.name for path in tmp_path.iterdir()] == ["t.log.jsonl"]
+    assert log[-1]["outcome"] == "exported"
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["t.csv", "t.log.jsonl"]
 
 
 def test_empty_result_flow(capsys, tmp_path, monkeypatch, fake_ai):
     """SPEC 6 rule 8, SPEC 7: with nothing suggested, review shows "No affected tests found" and the
     (empty) removed list, and the reviewer can still add a library test and finish."""
     fake_ai.reply_text = raw("empty_result.json")
-    code, stdout, stderr, log = run(capsys, tmp_path, monkeypatch, "add TC-02", "update", "finish")
+    code, stdout, _, log = run(capsys, tmp_path, monkeypatch, "add TC-02", "update", "finish")
     lines = stdout.splitlines()
 
-    assert code == cli.EXIT_AI_ERROR  # every item decided: the Stage 5 stop
-    assert "Export is not built yet" in stderr
+    assert code == cli.EXIT_EXPORTED  # every item decided: the export is written
     assert lines.index("No affected tests found") < lines.index("Removed by the evidence check: none")
     assert review_events(log) == [
         {"event": "added", "test_id": "TC-02"},

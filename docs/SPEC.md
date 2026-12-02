@@ -106,7 +106,19 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 - Refuse to write while any item is `suggested`.
 - Columns: `run_id, type, test_id, title, status, action, automation_file, reason, ticket_quote, step_quotes`. `type` is `test`, `added`, or `uncovered`. Step quotes joined with ` | `. Fields that do not apply are empty.
 - Rows: accepted tests (with final action), added tests, accepted uncovered items. Never rejected items. The AI is not called.
-- If the path cannot be written: ask for another path, keep all decisions.
+  - Order: accepted test items in review order (`accepted` or `accepted with changed action`), then added tests, then accepted uncovered items.
+  - Test and added rows: title and automation_file from the library (`none` for a manual test, FR-05); `action` is the final action.
+  - Test rows: reason, ticket quote and step quotes as checked by C4.
+  - Added rows: status `added by reviewer`; reason, ticket_quote and step_quotes empty, so the AI's text for a removed test never reaches the export (NFR-03).
+  - Uncovered rows: `run_id`, `type`, `status` (`accepted`) and `ticket_quote` only; other fields empty.
+- If nothing is accepted or added, the export holds the header row only; the run still succeeds.
+- The file is UTF-8 with a byte order mark (`utf-8-sig`), so Excel reads it as UTF-8. It is written to a new temporary file in the same folder, which then replaces the export path in one step: a failed write never leaves a partial file and never harms an existing file.
+- If the export file already exists: ask to overwrite (`y`) or not (`n`, then ask for another path).
+- If the path cannot be written: say why, ask for another path, keep all decisions.
+- A path typed at the prompt gets the `--out` checks (its folder exists, it is not a folder, it is not the ticket or library) and may not be the run log. Surrounding double quotes are removed.
+- `quit` (or `q`), Ctrl+C, or end of input at an export prompt: no export, `run_ended` with outcome `quit`, exit 3.
+- The run log stays at its first path, next to `--out`, wherever the export goes.
+- Success: print the export path and the log path, log `run_ended` with outcome `exported`, exit 0.
 
 ## 9. Run log (C7, I4, NFR-10)
 
@@ -114,6 +126,7 @@ Only C3 uses the network. Only C6 and C7 write files. Only C4 creates ReviewItem
 - Every line has `time` (ISO 8601), `run_id`, `event`.
 - Events: `run_started` (model, prompt_version, ticket_file, library_file, test_count), `input_error` (reason), `ai_response` (status `ok` | `error` | `timeout` | `schema_error`, duration_s), `candidate` (test_id, group, action), `removed` (item_id, test_id, reason), `duplicate` (test_id), `decision` (item_id, status, final_action), `added` (test_id), `run_ended` (outcome `exported` | `failed` | `quit`, counts).
 - `duplicate` is a small addition to the I4 list, for the Section 7.5 rule "logs the duplicate".
+- `run_ended` counts always holds these nine whole numbers, filled as far as the run got (all zero for a run that fails before the AI answers): `tests_suggested` (test items that passed the evidence check), `uncovered_suggested` (uncovered items that passed it), `removed`, `duplicates`, `accepted` (decisions `accepted`, test and uncovered items), `accepted_changed`, `rejected`, `added`, `exported_rows` (data rows in the export, header not counted; 0 unless exported).
 - Never log ticket text, test steps, quotes, reasons, or credentials.
 - A `test_id` or `item_id` is logged as written only if it matches `^[A-Za-z0-9._-]{1,32}$` (an empty ID stays empty); any other value is logged as `<invalid id>`.
 - `run_ended` is written on every exit path once the log exists.
@@ -164,6 +177,13 @@ Agreed at the Stage 1 review (2026-11-29).
 - **Section 7, UTF-8 output:** on Windows, redirected output uses the local code page, and one character from the AI outside it would crash the run (agreed at the Stage 4 review).
 - **Section 7, log failure during review:** the Section 9 rule also applies during review: message naming the log path, no export, exit 1 (set for Stage 4).
 - **Section 7, scripted input and output:** C5 takes its input and output as parameters so tests can script a session without a terminal (set for Stage 4).
+- **Section 8, rows in detail and header-only export:** the spec named the row kinds but not their order or fields; added rows carry no AI text because any the AI gave failed the evidence check, and an export with no rows is still a complete answer (set for Stage 5).
+- **Section 8, UTF-8 with a byte order mark:** without it, Excel opens a UTF-8 CSV in the local code page and garbles curly quotes and other non-ASCII text (set for Stage 5).
+- **Section 8, no partial file:** writing a temporary file and then replacing the export in one step means a failed write leaves nothing behind and never damages an existing file (set for Stage 5).
+- **Section 8, existing file and other paths:** an existing file is replaced only after a yes; a new path gets the `--out` checks, and may not be the run log, because the log stays at its first path (set for Stage 5).
+- **Section 8, quit at an export prompt:** it stops the run like `quit` in review: no export, exit 3 (set for Stage 5).
+- **Section 8, cells Excel may read as formulas:** Excel may read a cell that starts with `-`, `=`, `+` or `@` as a formula and show an error instead of the text (for example a ticket quote copied with a bullet's leading dash, as in T01 and T04). The CSV itself is correct; the text is kept exactly as written so every quote still matches its source (NFR-03) (agreed at the Stage 5 review).
+- **Section 9, counts:** Stage 1 left `counts` empty; every `run_ended` now carries the nine counts, so each run's log shows how far it got (set for Stage 5).
 - **Section 9, log cannot be written:** the spec did not say what happens then; stopping before analysis means no run goes unrecorded, and the user sees the path instead of a traceback.
 - **Section 9, `<invalid id>`:** an unknown test ID comes from the AI and may be free text, so only values shaped like an ID reach the log (agreed at the Stage 2 review).
 - **Section 9, missing key as `input_error`:** the event list has no credential event, and Section 1 already puts credential errors under exit 1 (agreed at the Stage 3 review).

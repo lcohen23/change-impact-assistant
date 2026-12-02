@@ -1,0 +1,44 @@
+Stage 5 evidence: one full run, review through export (C5, C6)
+
+Ticket:   tests/fixtures/ticket_valid.txt
+Library:  tests/fixtures/library_valid.csv
+AI reply: tests/fixtures/ai_responses/review_session.json (saved fake response; no network call)
+Made by:  python scripts/export_evidence.py
+Typed answers appear after each prompt, as a terminal shows them.
+The export and the run log are next to this file: docs/evidence/stage5/stage5_run.csv, docs/evidence/stage5/stage5_run.log.jsonl
+
+--- terminal: impact-check --ticket tests/fixtures/ticket_valid.txt --library tests/fixtures/library_valid.csv --out docs/evidence/stage5/stage5_run.csv
+Loaded ticket_valid.txt and 3 tests
+
+TC-02 | Account locks after failed login attempts | group: likely | action: retire | automation: none
+Reason: The test checks five attempts and a 15-minute lock; the ticket changes this to three attempts and 30 minutes, so the test is obsolete.
+Ticket quote: After three failed login attempts in a row, the account is locked for 30 minutes.
+Step quote: Enter an incorrect password five times in a row.
+Step quote: Verify the message "Your account is locked for 15 minutes" is displayed.
+Decision for TC-02 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: change
+TC-02: accepted with changed action (final action: update)
+
+TC-03 | Create a project | group: possibly | action: update | automation: tests/e2e/test_projects.py
+Reason: Creating a project starts by logging in, and a locked account could block that step.
+Ticket quote: the account is locked for 30 minutes
+Step quote: Log in as a member user.
+Decision for TC-03 [accept (a) / reject (r) / change (c) / add <test id> / quit (q)]: reject
+TC-03: rejected
+
+U1 | uncovered
+Ticket quote: Users can't reset their password while the account is locked.
+Decision for U1 [accept (a) / reject (r) / add <test id> / quit (q)]: accept
+U1: accepted
+
+Removed by the evidence check:
+TC-01 | Log in with valid credentials | step quote not found
+TC-07 | not in the library | unknown test ID
+U2 | uncovered | ticket quote not found
+Add a test or finish [finish / add <test id> / quit (q)]: add TC-01
+Action for TC-01 [update / retire / quit (q)]: update
+TC-01: added by reviewer (final action: update)
+Add a test or finish [finish / add <test id> / quit (q)]: finish
+Exported 3 rows to docs\evidence\stage5\stage5_run.csv
+Run log: docs\evidence\stage5\stage5_run.log.jsonl
+
+--- exit code: 0

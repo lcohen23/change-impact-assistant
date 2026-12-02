@@ -12,7 +12,8 @@ from pathlib import Path
 from impact_check import ai_client, config
 from impact_check.ai_client import MissingCredentialError
 from impact_check.evidence import SchemaError, check_quotes, parse_response
-from impact_check.models import TestCase, Ticket
+from impact_check.export import ExportQuit, export
+from impact_check.models import ReviewItem, TestCase, Ticket
 from impact_check.prompt_builder import build_request, load_prompt
 from impact_check.review import ReviewQuit, review
 from impact_check.run_record import LogWriteError, RunRecord, log_path_for, new_run_id
@@ -145,7 +146,7 @@ def _run(args: argparse.Namespace, record: RunRecord) -> int:
     except InputError as error:
         print(f"Input error: {error}", file=sys.stderr)
         record.input_error(reason=str(error))
-        record.run_ended(outcome="failed", counts={})
+        record.run_ended(outcome="failed")
         return EXIT_INPUT_ERROR
 
     record.ticket = ticket
@@ -164,12 +165,12 @@ def _run(args: argparse.Namespace, record: RunRecord) -> int:
         test_count=len(tests),
     )
     print(f"Loaded {ticket.file_name} and {len(tests)} tests")
-    return _analyse(ticket, tests, record)
+    return _analyse(args, ticket, tests, record)
 
 
-def _analyse(ticket: Ticket, tests: list[TestCase], record: RunRecord) -> int:
-    """I2 (SPEC 5): C2 builds the request, C3 sends it, C4 checks the answer, C5 runs the review.
-    Returns the exit code. A log write that fails during review raises LogWriteError: main() exits 1.
+def _analyse(args: argparse.Namespace, ticket: Ticket, tests: list[TestCase], record: RunRecord) -> int:
+    """I2 (SPEC 5): C2 builds the request, C3 sends it, C4 checks the answer, C5 runs the review,
+    C6 writes the export. Returns the exit code. A log write that fails raises LogWriteError: main() exits 1.
     """
     request = build_request(load_prompt(config.PROMPT_VERSION), ticket, tests)  # C2
     try:
@@ -178,47 +179,63 @@ def _analyse(ticket: Ticket, tests: list[TestCase], record: RunRecord) -> int:
         # SPEC 1: a credential error is exit 1. The key was read before any client was made: nothing was sent.
         print(f"Credential error: {error}", file=sys.stderr)
         record.input_error(reason=str(error))
-        record.run_ended(outcome="failed", counts={})
+        record.run_ended(outcome="failed")
         return EXIT_INPUT_ERROR
     if reply.status != "ok":
         # SPEC 5: error or timeout: message naming the cause, no partial results, no export, exit 2.
         print(f"AI service {reply.status}: {reply.message}", file=sys.stderr)
         record.ai_response(status=reply.status, duration_s=reply.duration_s)
-        record.run_ended(outcome="failed", counts={})
+        record.run_ended(outcome="failed")
         return EXIT_AI_ERROR
     try:
         candidates, uncovered = parse_response(reply.text)  # C4 schema check
     except SchemaError as error:
         print(f"Schema error: the AI response does not match the schema: {error}", file=sys.stderr)
         record.ai_response(status="schema_error", duration_s=reply.duration_s)
-        record.run_ended(outcome="failed", counts={})
+        record.run_ended(outcome="failed")
         return EXIT_AI_ERROR
     record.ai_response(status="ok", duration_s=reply.duration_s)
     result = check_quotes(candidates, uncovered, ticket, tests, record)  # C4 quote check
+    record.set_count("uncovered_suggested", sum(item.kind == "uncovered" for item in result.items))
     try:
-        review(result, tests, record)  # C5: every item gets one decision
+        items = review(result, tests, record)  # C5: every item gets one decision
     except ReviewQuit as stop:
         # SPEC 1, FR-07: quit or end of input before export: nothing is written, exit 3.
         print(f"Review stopped ({stop}): nothing exported.")
-        record.run_ended(outcome="quit", counts={})
+        record.run_ended(outcome="quit")
         return EXIT_QUIT
+    return _export(args, items, record)
 
-    # TODO Stage 5: replace this stop with C6 (export gate and CSV) for the reviewed items.
-    print("Export is not built yet", file=sys.stderr)
-    record.run_ended(outcome="failed", counts={})
-    return EXIT_AI_ERROR
+
+def _export(args: argparse.Namespace, items: list[ReviewItem], record: RunRecord) -> int:
+    """FR-08, I3 (SPEC 8): C6 writes the export, asking for another path if needed. On success, print
+    the export and log paths, end the run as exported, exit 0. The log stays at its first path.
+    """
+    try:
+        path, rows = export(items, record.run_id, args.out, (args.ticket, args.library), record.log_path)  # C6
+    except ExportQuit as stop:
+        # SPEC 1, SPEC 8: quit or end of input at an export prompt: nothing is written, exit 3.
+        print(f"Export stopped ({stop}): nothing exported.")
+        record.run_ended(outcome="quit")
+        return EXIT_QUIT
+    record.set_count("exported_rows", rows)
+    print(f"Exported {rows} rows to {path}")
+    print(f"Run log: {record.log_path}")
+    record.run_ended(outcome="exported")
+    return EXIT_EXPORTED
 
 
 def _run_until_ctrl_c(args: argparse.Namespace, record: RunRecord) -> int:
-    """SPEC 7: Ctrl+C at any point of the run (loading, waiting for the AI, review) stops it like a
-    quit: a message, no traceback, no export, run_ended outcome quit once the log exists, exit 3.
+    """SPEC 7: Ctrl+C at any point of the run (loading, waiting for the AI, review, the export prompts)
+    stops it like a quit: a message, no traceback, no export, run_ended outcome quit once the log
+    exists, exit 3. A Ctrl+C while the export is being written leaves no partial file (C6).
     """
     try:
         return _run(args, record)
     except KeyboardInterrupt:
         print("\nRun stopped (Ctrl+C): nothing exported.")  # "\n": the cursor may be on a prompt line
         if record.log_started and not record.ended and not record.log_failed:
-            record.run_ended(outcome="quit", counts={})  # a LogWriteError here reaches main(): exit 1
+            record.run_ended(outcome="quit")  # a LogWriteError here reaches main(): exit 1
         return EXIT_QUIT
 
 
@@ -257,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
         # SPEC Section 9: run_ended is written on every exit path once the log exists,
         # including an unexpected error, but not to a log that has just failed.
         if record.log_started and not record.ended and not record.log_failed:
-            record.run_ended(outcome="failed", counts={})
+            record.run_ended(outcome="failed")
 
 
 if __name__ == "__main__":

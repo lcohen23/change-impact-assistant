@@ -1,0 +1,4 @@
+﻿run_id,type,test_id,title,status,action,automation_file,reason,ticket_quote,step_quotes
+20261202-000448-f29a1929,test,TC-02,Account locks after failed login attempts,accepted with changed action,update,none,"The test checks five attempts and a 15-minute lock; the ticket changes this to three attempts and 30 minutes, so the test is obsolete.","After three failed login attempts in a row, the account is locked for 30 minutes.","Enter an incorrect password five times in a row. | Verify the message ""Your account is locked for 15 minutes"" is displayed."
+20261202-000448-f29a1929,added,TC-01,Log in with valid credentials,added by reviewer,update,tests/e2e/test_login.py,,,
+20261202-000448-f29a1929,uncovered,,,accepted,,,,Users can't reset their password while the account is locked.,

@@ -52,6 +52,13 @@ def fake_ai(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def run_in_temporary_folder(monkeypatch, tmp_path):
+    """Every test runs in its own temporary folder, so a relative path typed at an export prompt
+    can never write into the repository. Tests use absolute paths for their fixtures."""
+    monkeypatch.chdir(tmp_path)
+
+
+@pytest.fixture(autouse=True)
 def no_reviewer(monkeypatch):
     """Review reads from sys.stdin through input(). By default nothing is typed: the first review
     prompt gets end of input, so a run that reaches review stops there (exit 3). A test that

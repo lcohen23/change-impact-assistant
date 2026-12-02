@@ -10,7 +10,7 @@ import pytest
 
 from impact_check import cli, config
 from impact_check.cli import load_library, main
-from impact_check.run_record import RunRecord, log_path_for
+from impact_check.run_record import COUNT_NAMES, RunRecord, log_path_for
 
 FIXTURES = (Path(__file__).parent / "fixtures").resolve()
 DATA = (Path(__file__).parents[1] / "data").resolve()
@@ -292,8 +292,10 @@ EVENT_FIELDS = {
     "duplicate": {"test_id": "TC-01"},
     "decision": {"item_id": "L1", "status": "accepted", "final_action": "update"},
     "added": {"test_id": "TC-05"},
-    "run_ended": {"outcome": "exported", "counts": {"accepted": 1}},
+    "run_ended": {"outcome": "exported"},
 }
+# Fields the record fills itself: run_ended carries every count (all zero for a new record).
+FILLED_BY_RECORD = {"run_ended": {"counts": dict.fromkeys(COUNT_NAMES, 0)}}
 
 
 @pytest.mark.parametrize("event", EVENT_FIELDS)
@@ -302,7 +304,8 @@ def test_each_event_writes_only_its_listed_fields(tmp_path, event):
     record = RunRecord("run-1", tmp_path / "t.log.jsonl")
     getattr(record, event)(**EVENT_FIELDS[event])
     [line] = read_log(tmp_path / "t.csv")
-    assert line == {"time": line["time"], "run_id": "run-1", "event": event, **EVENT_FIELDS[event]}
+    expected = {"time": line["time"], "run_id": "run-1", "event": event, **EVENT_FIELDS[event]}
+    assert line == expected | FILLED_BY_RECORD.get(event, {})
 
     with pytest.raises(TypeError):
         getattr(record, event)(**EVENT_FIELDS[event], ticket_text="must not be logged")
@@ -318,7 +321,11 @@ def test_event_values_outside_the_spec_lists_are_refused(tmp_path):
     with pytest.raises(ValueError):
         record.removed(item_id="R1", test_id="TC-01", reason="The step does not mention 2FA")
     with pytest.raises(ValueError):
-        record.run_ended(outcome="failed", counts={"note": "free text"})
+        record.run_ended(outcome="stopped because the model said so")
+    with pytest.raises(ValueError):
+        record.set_count("note", 1)  # not a SPEC 9 count name
+    with pytest.raises(ValueError):
+        record.set_count("exported_rows", "free text")
     assert not (tmp_path / "t.log.jsonl").exists()
 
 

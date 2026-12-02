@@ -47,19 +47,19 @@ Review stopped (quit): nothing exported.
 --- export written: no
 
 --- run log (review_session.log.jsonl)
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "run_started", "model": "claude-sonnet-5-5", "prompt_version": "v1", "ticket_file": "tests\\fixtures\\ticket_valid.txt", "library_file": "tests\\fixtures\\library_valid.csv", "test_count": 3}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "ai_response", "status": "ok", "duration_s": 0.0}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "candidate", "test_id": "TC-02", "group": "likely", "action": "retire"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "candidate", "test_id": "TC-03", "group": "possibly", "action": "update"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "removed", "item_id": "TC-01", "test_id": "TC-01", "reason": "step quote not found"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "removed", "item_id": "TC-07", "test_id": "TC-07", "reason": "unknown test ID"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "removed", "item_id": "U2", "test_id": "", "reason": "ticket quote not found"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "decision", "item_id": "TC-02", "status": "accepted with changed action", "final_action": "update"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "decision", "item_id": "TC-03", "status": "rejected", "final_action": ""}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "decision", "item_id": "U1", "status": "accepted", "final_action": ""}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "added", "test_id": "TC-01"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "decision", "item_id": "TC-01", "status": "added by reviewer", "final_action": "update"}
-{"time": "2026-12-01T05:09:20-05:00", "run_id": "20261201-050920-00836191", "event": "run_ended", "outcome": "quit", "counts": {}}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "run_started", "model": "claude-sonnet-5-5", "prompt_version": "v1", "ticket_file": "tests\\fixtures\\ticket_valid.txt", "library_file": "tests\\fixtures\\library_valid.csv", "test_count": 3}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "ai_response", "status": "ok", "duration_s": 0.0}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "candidate", "test_id": "TC-02", "group": "likely", "action": "retire"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "candidate", "test_id": "TC-03", "group": "possibly", "action": "update"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "removed", "item_id": "TC-01", "test_id": "TC-01", "reason": "step quote not found"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "removed", "item_id": "TC-07", "test_id": "TC-07", "reason": "unknown test ID"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "removed", "item_id": "U2", "test_id": "", "reason": "ticket quote not found"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "decision", "item_id": "TC-02", "status": "accepted with changed action", "final_action": "update"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "decision", "item_id": "TC-03", "status": "rejected", "final_action": ""}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "decision", "item_id": "U1", "status": "accepted", "final_action": ""}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "added", "test_id": "TC-01"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "decision", "item_id": "TC-01", "status": "added by reviewer", "final_action": "update"}
+{"time": "2026-12-01T19:13:32-05:00", "run_id": "20261201-191332-ebb9792e", "event": "run_ended", "outcome": "quit", "counts": {"tests_suggested": 2, "uncovered_suggested": 1, "removed": 3, "duplicates": 0, "accepted": 1, "accepted_changed": 1, "rejected": 1, "added": 1, "exported_rows": 0}}
 
 --- reason word counts (words = runs of non-space characters; prompt limit 25)
 TC-02: 24 words
