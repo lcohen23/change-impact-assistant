@@ -21,7 +21,7 @@ Working rules for Claude Code in this repository.
 
 - Never edit anything in `data/` (`test_library.csv`, `tickets/`, `answer_key/`). These are fixed inputs and the hand-written answer key.
 - Never read `data/answer_key/` from the tool's code. Only the Stage 6 scoring script may read it.
-- Never put a real API key, a token, or real company data anywhere in the repo. The key comes only from `IMPACT_API_KEY`. `.env` stays out of git; `.env.example` shows the variable name only.
+- Never put a real API key, a token, or real company data anywhere in the repo. The key comes only from `IMPACT_API_KEY`. `.env` stays out of git.
 - Never make network calls in tests. Use saved fixtures and mocks.
 - Never send `automation_file` to the AI, and never log ticket text, steps, quotes, or reasons.
 

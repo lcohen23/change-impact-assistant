@@ -22,7 +22,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Running the tool itself needs an API key in the `IMPACT_API_KEY` environment variable (`.env.example` shows the name), and each run makes one paid API call. The tests need neither.
+Running the tool itself needs an API key in the `IMPACT_API_KEY` environment variable, and each run makes one paid API call. The tests need neither.
 
 ## Running tests
 
