@@ -1,6 +1,6 @@
 # Contributing
 
-`impact-check` is a course prototype (CEN 4010 Final Project) built from a fixed design in [docs/SPEC.md](docs/SPEC.md). Read the spec before you change anything.
+`impact-check` is a course prototype (CEN 5035 Final Project) built from a fixed design in [docs/SPEC.md](docs/SPEC.md). Read the spec before you change anything.
 
 ## Setup
 

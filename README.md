@@ -6,27 +6,21 @@ Command: `impact-check`
 
 ## What it is
 
-`impact-check` is a command-line tool that reads a change ticket (.txt) and a test library (.csv), makes one Claude API call, and checks every quote in the answer against the source files. A QA engineer reviews the results in the terminal, and the tool exports a CSV plus a JSON Lines run log. It was built for CEN 4010 using synthetic data only; the design is in [docs/SPEC.md](docs/SPEC.md).
+`impact-check` is a command-line tool that reads a change ticket (.txt) and a test library (.csv), makes one Claude API call, and checks every quote in the answer against the source files. A QA engineer reviews the results in the terminal, and the tool exports a CSV plus a JSON Lines run log. It was built for CEN 5035 using synthetic data only; the design is in [docs/SPEC.md](docs/SPEC.md).
+
+## Demo
+
+[Recorded demo (YouTube)](https://www.youtube.com/watch?v=yFL8GvnulBs)
+
+0:42 Normal run (T01) · 5:55 Reviewer corrections (T05, T02) · 9:07 Failure paths · 11:59 Removed list
+
+To repeat it with your own key, see [Demo path](#demo-path).
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    ticket[/"Ticket (.txt)"/] --> C1
-    library[/"Test library (.csv)"/] --> C1
-    C1["C1 CLI Ingestion"] --> C2["C2 Prompt Builder"]
-    C2 --> C3["C3 AI Analysis Client"]
-    C3 -->|"one request"| api(("Claude API"))
-    api -->|"JSON answer"| C3
-    C3 --> C4["C4 Evidence Checker"]
-    C4 --> C5["C5 Review Workbench"]
-    C5 --> C6["C6 Export Writer"]
-    C6 --> export[/"Export (.csv)"/]
-    C1 -.-> C7["C7 Run Record and Log"]
-    C4 -.-> C7
-    C5 -.-> C7
-    C7 --> runlog[/"Run log (.log.jsonl)"/]
-```
+![impact-check architecture: components C1 to C7 and control points 1 to 5](docs/images/architecture.png)
+
+Legend: teal = presentation layer, blue = application layer, yellow = information layer, gray = outside the tool; numbered circles are control points (1 input validation, 2 timeout and error stop, 3 schema and quote check, 4 human review, 5 export gate).
 
 - **C1 CLI Ingestion:** `src/impact_check/cli.py` parses the arguments, reads both files, applies the input rules and creates the run ID.
 - **C2 Prompt Builder:** `src/impact_check/prompt_builder.py` combines the versioned prompt with the ticket text and each test's ID, title and steps.
@@ -83,6 +77,8 @@ export IMPACT_API_KEY="your-api-key"
 
 The tool reads the key only from `IMPACT_API_KEY`. The key never appears in its output, exports or logs.
 
+Cost: a real run needs a paid Anthropic API key and costs about 2 cents per ticket; the whole project cost $0.40. Free without a key: installing, `pytest -q` (211 tests), `python scripts/score_validation.py` on the committed evidence, and the demo video.
+
 ## Run
 
 The `--out` folder must already exist; the tool never creates folders. This runs ticket T01 against the sample library:
@@ -118,6 +114,22 @@ Exit codes:
 | 1 | Input or credential error |
 | 2 | AI service or schema failure |
 | 3 | Run stopped before export (quit, Ctrl+C, or end of input) |
+
+### Demo path
+
+These steps repeat the demo with your own key and the sample data. Each run uses `--library data/test_library.csv` and `--out runs/<ticket>.csv` unless the step says otherwise, for example `impact-check --ticket data/tickets/T05.txt --library data/test_library.csv --out runs/T05.csv`. Steps 1 to 5 each make one paid API call; steps 6 to 8 cost nothing.
+
+1. T01: accept some items and reject others, type `finish`, then open `runs/T01.csv` and `runs/T01.log.jsonl`.
+2. T05: at TC-26, type `change` to make its action retire.
+3. T02: at the last prompt, type `add TC-39`, then choose `update` or `retire`.
+4. T03: the review shows "No affected tests found" in place of the test items.
+5. T06: type `quit` at the first prompt: exit 3 and no export (the run log is still written).
+6. T01 with `--library data/missing.csv`, a file that does not exist: exit 1.
+7. T01 with `IMPACT_API_KEY` set to "": exit 1, and nothing is sent.
+8. T01 with `IMPACT_API_KEY` set to "not-a-key": the API refuses the key (HTTP 401), exit 2, no export.
+9. The removed list: no item was removed in the 20 live validation runs, so see [docs/evidence/stage4_review_transcript.txt](docs/evidence/stage4_review_transcript.txt), a scripted test session with a saved fake AI answer, which shows three removed items.
+
+For steps 7 and 8, set the variable in the current terminal only (`$env:IMPACT_API_KEY = "not-a-key"` in PowerShell, `export IMPACT_API_KEY="not-a-key"` on macOS or Linux), then set your real key again.
 
 ## Tests
 
@@ -181,6 +193,6 @@ python scripts/score_validation.py
 ## Links
 
 - Report: TODO
-- Demo: TODO
+- Demo: [recorded demo (YouTube)](https://www.youtube.com/watch?v=yFL8GvnulBs)
 - License: MIT, see [LICENSE](LICENSE)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)

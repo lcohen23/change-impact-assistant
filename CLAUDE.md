@@ -4,7 +4,7 @@ Working rules for Claude Code in this repository.
 
 ## What this project is
 
-`impact-check` is a Python command-line tool. It reads a change ticket (.txt) and a test library export (.csv), makes one call to the Claude API, checks every quote in the answer against the source files, lets a QA engineer review the results in the terminal, and writes a CSV export plus a JSON Lines run log. It is a course prototype (CEN 4010 Final Project) built from a written design.
+`impact-check` is a Python command-line tool. It reads a change ticket (.txt) and a test library export (.csv), makes one call to the Claude API, checks every quote in the answer against the source files, lets a QA engineer review the results in the terminal, and writes a CSV export plus a JSON Lines run log. It is a course prototype (CEN 5035 Final Project) built from a written design.
 
 **The design is fixed in `docs/SPEC.md`. Read it before any work.** Do not add features, components, or dependencies that the spec does not call for. If the spec is unclear or seems wrong, stop and ask instead of guessing.
 
