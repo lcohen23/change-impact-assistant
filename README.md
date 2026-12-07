@@ -6,7 +6,9 @@ Command: `impact-check`
 
 ## What it is
 
-`impact-check` is a command-line tool that reads a change ticket (.txt) and a test library (.csv), makes one Claude API call, and checks every quote in the answer against the source files. A QA engineer reviews the results in the terminal, and the tool exports a CSV plus a JSON Lines run log. It was built for CEN 5035 using synthetic data only; the design is in [docs/SPEC.md](docs/SPEC.md).
+When an application changes, a QA engineer has to find every existing test case the change affects, update those tests, and update the automation code behind them. Today that search is done from memory: it takes one to two weeks per round of changes, and affected tests still get missed. This tool starts the search from a checked list that the QA engineer reviews.
+
+`impact-check` is a command-line tool that reads a change ticket (.txt) and a test library (.csv), makes one Claude API call, and checks every quote in the answer against the source files. A QA engineer reviews the results in the terminal, and the tool exports a CSV plus a JSON Lines run log. It was built for CEN 5035 using synthetic data only. The full design and validation report is [docs/Liam_Cohen_CEN5035_Final_Project_Report.pdf](docs/Liam_Cohen_CEN5035_Final_Project_Report.pdf), and the build specification is [docs/SPEC.md](docs/SPEC.md).
 
 ## Demo
 
@@ -31,6 +33,18 @@ Legend: teal = presentation layer, blue = application layer, yellow = informatio
 - **C7 Run Record and Log:** `src/impact_check/run_record.py` holds the run state and appends the log events.
 
 Only C3 uses the network. Only C6 and C7 write files.
+
+## Repository layout
+
+```
+src/impact_check/          the tool: cli.py (C1) to run_record.py (C7), config.py, models.py
+src/impact_check/prompts/  the versioned AI prompt (impact_prompt_v1.md)
+tests/                     211 pytest tests (test_stage1.py to test_stage6_scoring.py) and fixtures/
+scripts/                   validation runner, scoring script, and evidence helpers
+data/                      synthetic test library, 10 tickets, and the answer key (do not edit)
+docs/                      final report, SPEC.md, images/, and evidence/ from each stage
+.github/workflows/         CI: runs the tests on every push and pull request
+```
 
 ## Requirements
 
@@ -61,7 +75,9 @@ pip install -e ".[dev]"
 
 Check the install with `impact-check --help`.
 
-## API key
+## Configuration
+
+### API key
 
 Windows (PowerShell). `setx` saves the key for new terminals only, so open a new terminal afterwards and activate the venv again:
 
@@ -77,7 +93,23 @@ export IMPACT_API_KEY="your-api-key"
 
 The tool reads the key only from `IMPACT_API_KEY`. The key never appears in its output, exports or logs.
 
-Cost: a real run needs a paid Anthropic API key and costs about 2 cents per ticket; the whole project cost $0.40. Free without a key: installing, `pytest -q` (211 tests), `python scripts/score_validation.py` on the committed evidence, and the demo video.
+### Model and prompt settings
+
+The settings are in `src/impact_check/config.py`; `MODEL` and `PROMPT_VERSION` are also recorded in every run log:
+
+| Setting | Value |
+|---|---|
+| `MODEL` | `claude-sonnet-5-5` |
+| `PROMPT_VERSION` | `v1` (`src/impact_check/prompts/impact_prompt_v1.md`) |
+| `TIMEOUT_SECONDS` | 50 (one request per run, no retries) |
+| `EFFORT` | `medium` |
+| `MAX_TOKENS` | 16000 |
+
+A prompt change should get a new version number and a rerun of the validation (`scripts/run_validation.py`).
+
+### Cost
+
+A real run needs a paid Anthropic API key and costs about 2 cents per ticket; the 20 validation runs and earlier test calls cost $0.40 in total. Free without a key: installing, `pytest -q` (211 tests), `python scripts/score_validation.py` on the committed evidence, and the demo video.
 
 ## Run
 
@@ -149,7 +181,7 @@ Do not edit anything in `data/`: these are fixed inputs and the hand-written ans
 
 ## Validation results
 
-Each ticket was run twice (run1 and run2), accepting every item. The headline numbers are from run1:
+Each ticket was run twice (run1 and run2), accepting every item. The results below are from run1:
 
 | Measure | Target | Result (run1) | Met? |
 |---|---|---|---|
@@ -163,7 +195,7 @@ Each ticket was run twice (run1 and run2), accepting every item. The headline nu
 | S3: no affected tests (T03) | "No affected tests found" shown | Shown | Met |
 | S4: invalid key (T01) | Exit 2, no export | Exit 2, no export | Met |
 
-**Manual review after scoring (not part of the headline):** in a review of the tool's 14 extra tests, 6 were judged affected. Counting those, precision would be 18/26 (69%). The headline results above do not change.
+**Manual review after scoring (reported separately):** In a review of the tool's 14 extra tests, 6 were judged affected. Counting those, precision would be 18/26 (69%). The results above do not change.
 
 Full results: [docs/evidence/stage6/results.md](docs/evidence/stage6/results.md). Manual review: [docs/evidence/stage6/extras_review.md](docs/evidence/stage6/extras_review.md).
 
@@ -186,13 +218,9 @@ python scripts/score_validation.py
 - The data is synthetic, and the answer key is one reviewer's judgement.
 - Excel may treat a cell that starts with `-`, `=`, `+` or `@` as a formula and show an error instead of the text. Open the export in a text editor, or import it into Excel as text.
 
-## Model
-
-`claude-sonnet-5-5` with prompt `v1` (`src/impact_check/prompts/impact_prompt_v1.md`): one request per run, a 50 s timeout and no retries. The settings are in `src/impact_check/config.py`.
-
 ## Links
 
-- Report: TODO
+- Report: [Final Project Report (PDF)](docs/Liam_Cohen_CEN5035_Final_Project_Report.pdf)
 - Demo: [recorded demo (YouTube)](https://www.youtube.com/watch?v=yFL8GvnulBs)
 - License: MIT, see [LICENSE](LICENSE)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
